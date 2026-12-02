@@ -1,0 +1,9 @@
+# Bronbestanden met persoonsgegevens NOOIT committen
+*.xlsx
+*.xls
+*.csv
+input/
+
+# Onversleutelde data niet publiceren (alleen dashboard-data.enc.json)
+data/dashboard-data.json
+INLOG.txt
