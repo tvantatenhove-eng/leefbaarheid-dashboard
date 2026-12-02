@@ -8,6 +8,13 @@ Open data (vooraf opgehaald in raw/):
   - crime.json        politie geregistreerde misdrijven per buurt (CBS 47018NED, 2024 en 2025)
   - lbm.json          Leefbaarometer 3.0 meting 2024 (en 2020) per buurt
   - woonbeleving.json WoonInvest woonbelevingsonderzoek 2025, wijkniveau (Leidschendam-Voorburg)
+  - rivm.json         RIVM Atlas Leefomgeving 2024 per buurt (woonomgeving, slaapverstoring, hitte, groen, geluidhinder)
+  - crime2.json       politie 47018NED uitgesplitst naar soort misdrijf, 2024 en 2025
+  - ses.json          CBS 86092NED SES-WOA per buurt 2023
+  - cbs2023.json      CBS 85618NED kerncijfers 2023 (Wmo, jeugdzorg, energie, voorzieningen)
+  - lucht.json        RIVM GCN NO2/PM2.5 2024, roet, geluid Lden 2022 (gemiddelde punten per buurt)
+  - veiligthuis.json  CBS 84847NED huiselijk geweld, Veilig Thuis per gemeente
+  - gezondheid_gm.json CBS 86137NED Gezondheidsmonitor 2024 per gemeente
 
 Uitvoer bevat alleen aggregaten per ALG (complex), buurt en wijk: geen namen, adressen of huisnummers.
 Alle interne indicatoren behalve aantallen, bouwjaar, energielabel en huurachterstand zijn FICTIEF (seed 2026).
@@ -136,6 +143,41 @@ for code, B in buurten.items():
     else:
         B['wb'] = None
 
+# ---------- 3b. extra open data (RIVM, politie detail, SES, CBS 2023, Veilig Thuis, GGD) ----------
+def opt(name):
+    f = RAW / name
+    return json.load(open(f)) if f.exists() else None
+rivm = opt('rivm.json'); cr2 = opt('crime2.json'); ses = opt('ses.json'); c23 = opt('cbs2023.json')
+lucht = opt('lucht.json'); vt = opt('veiligthuis.json'); gez = opt('gezondheid_gm.json')
+GMCODE = {"'s-Gravenhage": 'GM0518', 'Zoetermeer': 'GM0637', 'Lansingerland': 'GM1621', 'Leidschendam-Voorburg': 'GM1916'}
+for code, B in buurten.items():
+    inw = B['cbs']['aantalInwoners'] or 0
+    e = B['ext']
+    if rivm and code in rivm['d']:
+        r = dict(zip(rivm['keys'], rivm['d'][code]))
+        r = {k: (None if v is None or v < 0 else v) for k, v in r.items()}
+        e['rivm'] = r
+    if cr2 and code in cr2['d']:
+        c = dict(zip(cr2['cats'], cr2['d'][code]['2025']))
+        c24 = dict(zip(cr2['cats'], cr2['d'][code]['2024']))
+        z = lambda d, ks: sum((d.get(k) or 0) for k in ks)
+        e['politie'] = {k: v for k, v in c.items()}
+        if inw >= 500:
+            e['geweld_persoon_pk'] = round(z(c, ['1.4.3', '1.4.4', '1.4.5', '1.4.6']) / inw * 1000, 1)
+            e['inbraak_pk'] = round(z(c, ['1.1.1']) / inw * 1000, 1)
+            e['drugs_orde_pk'] = round(z(c, ['3.1.1', '2.1.1', '3.6.4', '2.7.3']) / inw * 1000, 1)
+            e['fiets_pk'] = round(z(c, ['1.2.3']) / inw * 1000, 1)
+            e['geweld_persoon_pk_2024'] = round(z(c24, ['1.4.3', '1.4.4', '1.4.5', '1.4.6']) / inw * 1000, 1)
+    if ses and code in ses['d'] and ses['d'][code][0] is not None:
+        e['ses'] = dict(zip(ses['keys'], ses['d'][code]))
+    if c23 and code in c23['d']:
+        e['cbs2023'] = dict(zip(c23['keys'], c23['d'][code]))
+    if lucht and code in lucht['d']:
+        e['lucht'] = lucht['d'][code]
+    gm = GMCODE.get(B['gemeente'])
+    if vt and gm in vt['d']:
+        e['veilig_thuis'] = vt['d'][gm]['2025']['meldingen']
+
 # ---------- 4. per ALG: echte aggregaten + fictieve interne indicatoren ----------
 SCHOUW = {
  'Schoon': {'G': ['Entree en trappenhuis netjes, geen bijzonderheden.', 'Containerplaats opgeruimd, groen goed bijgehouden.'],
@@ -198,6 +240,9 @@ out = dict(
     wijken=[dict(code=w[0], naam=w[1], gemeente=w[2]) for w in geo['wk']],
     geo=dict(bu={bcode: g for bcode, _, _, _, _, g in geo['bu']}, gm=[[c, n_, g] for c, n_, g in geo['gm']]),
     lbm_kwantielen_nl=lbm['q'],
+    rivm_nl=rivm['nl'] if rivm else None,
+    gemeenten_extra={gm: dict(veilig_thuis=vt['d'][gm] if vt else None, gezondheid=dict(zip(gez['keys'], gez['d'][gm])) if gez else None) for gm in ['NL'] + list(GMCODE.values())},
+    gemeente_codes=GMCODE,
 )
 OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print('ALG', len(algs), 'woningen', sum(a['n'] for a in algs), 'bytes', OUT.stat().st_size)
