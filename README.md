@@ -1,4 +1,4 @@
-# Leefbaarheidsmonitor WoonInvest (testversie)
+# Gebiedsmonitor WoonInvest (testversie)
 
 Interactief dashboard voor consulenten leefbaarheid: per buurt, wijk en complex (ALG) een groen/oranje/rood-status op basis van interne en externe indicatoren. Gewichten en drempels zijn in het dashboard zelf in te stellen.
 
