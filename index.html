@@ -90,7 +90,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{backgr
 .card p{margin:6px 0;font-size:14px}
 .sect{padding-block:8px 18px}
 .wgrid{display:grid;gap:0 22px}
-@media(min-width:900px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.wgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
 .w{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .w input[type=range]{width:100%;accent-color:var(--cob);height:28px}
 .w .th{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
@@ -208,17 +208,33 @@ const IND=[
  {k:'fraude',g:'Intern',l:'Woonfraudedossiers per 100 woningen',u:'',src:'f',G:.5,R:2,w:1},
  {k:'kwetsbaar',g:'Intern',l:'Kwetsbare plaatsingen (aandeel verhuringen 2 jaar)',u:'%',src:'f',G:20,R:40,w:2},
  {k:'schouw',g:'Intern',l:'Schouw Schoon-Heel-Veilig',u:'',src:'f',G:20,R:60,w:3},
- {k:'misdrijven',g:'Extern',l:'Geregistreerde misdrijven per 1.000 inwoners (2025)',u:'',src:'o',G:35,R:75,w:2},
- {k:'geweld',g:'Extern',l:'Geweld en vernieling per 1.000 inwoners (2025)',u:'',src:'o',G:6,R:14,w:2},
- {k:'lbm',g:'Extern',l:'Leefbaarometer 2024, afwijking van NL',u:'',src:'o',G:.10,R:-.10,w:3},
- {k:'socmin',g:'Extern',l:'Huishoudens rond sociaal minimum',u:'%',src:'o',G:5,R:13,w:2},
- {k:'bijstand',g:'Extern',l:'Bijstandsuitkeringen per 1.000 inwoners',u:'',src:'o',G:15,R:55,w:1},
- {k:'p112',g:'Extern',l:'112-meldingen per 1.000 inwoners',u:'',src:'f',G:18,R:32,w:1},
- {k:'straatvuil',g:'Extern',l:'Meldingen straatvuil per 1.000 inwoners',u:'',src:'f',G:14,R:28,w:1},
- {k:'veerkracht',g:'Extern',l:'Veerkracht (Aedes-stijl, 1 tot 5)',u:'',src:'f',G:4,R:2,w:1},
- {k:'opkomst',g:'Extern',l:'Opkomst verkiezingen',u:'%',src:'f',G:78,R:62,w:0},
+ {k:'misdrijven',g:'Veiligheid',l:'Geregistreerde misdrijven per 1.000 inwoners (2025)',u:'',src:'o',G:35,R:75,w:2},
+ {k:'geweld',g:'Veiligheid',l:'Geweld en vernieling per 1.000 inwoners (2025)',u:'',src:'o',G:6,R:14,w:1},
+ {k:'geweldp',g:'Veiligheid',l:'Geweld tegen personen per 1.000 inwoners (mishandeling, bedreiging, straatroof)',u:'',src:'o',G:3,R:8,w:2},
+ {k:'hg',g:'Veiligheid',l:'Huiselijk geweld: meldingen Veilig Thuis per 100.000 inwoners (gemeente)',u:'',src:'o',G:600,R:850,w:1},
+ {k:'inbraak',g:'Veiligheid',l:'Woninginbraken per 1.000 inwoners',u:'',src:'o',G:1,R:3,w:1},
+ {k:'drugs',g:'Veiligheid',l:'Drugs en openbare orde per 1.000 inwoners',u:'',src:'o',G:.5,R:2,w:1},
+ {k:'p112',g:'Veiligheid',l:'112-meldingen per 1.000 inwoners',u:'',src:'f',G:18,R:32,w:0},
+ {k:'socmin',g:'Sociaal',l:'Huishoudens rond sociaal minimum',u:'%',src:'o',G:5,R:13,w:2},
+ {k:'ses',g:'Sociaal',l:'Sociaal-economische status (SES-WOA, 0 = NL-gemiddelde)',u:'',src:'o',G:.2,R:-.2,w:2},
+ {k:'bijstand',g:'Sociaal',l:'Bijstandsuitkeringen per 1.000 inwoners',u:'',src:'o',G:15,R:55,w:1},
+ {k:'wmo',g:'Sociaal',l:'Wmo-cliënten per 1.000 inwoners',u:'',src:'o',G:40,R:100,w:1},
+ {k:'jeugdzorg',g:'Sociaal',l:'Jongeren met jeugdzorg',u:'%',src:'o',G:8,R:14,w:1},
+ {k:'veerkracht',g:'Sociaal',l:'Veerkracht (Aedes-stijl, 1 tot 5)',u:'',src:'f',G:4,R:2,w:0},
+ {k:'opkomst',g:'Sociaal',l:'Opkomst verkiezingen',u:'%',src:'f',G:78,R:62,w:0},
+ {k:'lbm',g:'Leefomgeving',l:'Leefbaarometer 2024, afwijking van NL',u:'',src:'o',G:.10,R:-.10,w:3},
+ {k:'tevrwo',g:'Leefomgeving',l:'Tevreden met woonomgeving (RIVM 2024)',u:'%',src:'o',G:90,R:80,w:2},
+ {k:'slaap',g:'Leefomgeving',l:'Slaapverstoring door geluid van buren (RIVM 2024)',u:'%',src:'o',G:2.5,R:6,w:2},
+ {k:'hitte',g:'Leefomgeving',l:'Kan woning niet koel houden bij hitte (RIVM 2024)',u:'%',src:'o',G:40,R:60,w:1},
+ {k:'groen',g:'Leefomgeving',l:'Tevreden met groen in de buurt (RIVM 2024)',u:'%',src:'o',G:88,R:75,w:1},
+ {k:'no2',g:'Leefomgeving',l:'Stikstofdioxide NO₂ in de lucht (µg/m³, 2024)',u:'',src:'o',G:15,R:21,w:1},
+ {k:'pm25',g:'Leefomgeving',l:'Fijnstof PM2,5 (µg/m³, 2024)',u:'',src:'o',G:8,R:10,w:0},
+ {k:'lden',g:'Leefomgeving',l:'Geluidbelasting alle bronnen (dB Lden, 2022)',u:'',src:'o',G:53,R:60,w:1},
+ {k:'straatvuil',g:'Leefomgeving',l:'Meldingen straatvuil per 1.000 inwoners',u:'',src:'f',G:14,R:28,w:0},
  {k:'wb',g:'Beleving',l:'Woonbeleving, score leefbaarheid',u:'',src:'wb',G:7,R:6.5,w:3},
 ];
+const GROUPS=['Intern','Veiligheid','Sociaal','Leefomgeving','Beleving'];
+const GNAME={Intern:'Interne indicatoren',Veiligheid:'Veiligheid',Sociaal:'Sociaal en economisch',Leefomgeving:'Leefomgeving en milieu',Beleving:'Woonbeleving'};
 const CINT=['achterstand','mutatie','overlast','fraude','kwetsbaar','schouw'];
 let W={},T={},CUT={O:35,R:60};
 const DEF=()=>{W={};T={};IND.forEach(i=>{W[i.k]=i.w;T[i.k]={G:i.G,R:i.R}});CUT={O:35,R:60}};
@@ -249,7 +265,7 @@ function aggInt(list){
   kwTot:sum(c=>c.kwetsbaar.totaal),overlastTot:sum(c=>c.overlast),fraudeM:sum(c=>c.fraude_meldingen),
   bouwjaar:Math.round(sum(c=>(c.bouwjaar||1970)*c.n)/n),leeftijd:Math.round(sum(c=>c.leeftijd*c.n)/n)};
 }
-function extVals(b){const e=b.ext;return{misdrijven:e.misdrijven_pk,geweld:e.geweld_vernieling_pk,lbm:e.lbm?.afw,socmin:e.sociaal_minimum,bijstand:e.bijstand_pk,p112:e.p112_pk,straatvuil:e.straatvuil_pk,veerkracht:e.veerkracht,opkomst:e.opkomst,wb:b.wb?.totaal}}
+function extVals(b){const e=b.ext,r=e.rivm||{},c=e.cbs2023||{},l=e.lucht||{};return{misdrijven:e.misdrijven_pk,geweld:e.geweld_vernieling_pk,geweldp:e.geweld_persoon_pk,hg:e.veilig_thuis,inbraak:e.inbraak_pk,drugs:e.drugs_orde_pk,lbm:e.lbm?.afw,socmin:e.sociaal_minimum,ses:e.ses?.totaal,bijstand:e.bijstand_pk,wmo:c.wmo_pk,jeugdzorg:c.jeugdzorg_pct,tevrwo:r.b_tevr_wo,slaap:r.b_sv_bu,hitte:r.b_nverk_bi,groen:r.b_tevr_gr,no2:l.no2,pm25:l.pm25,lden:l.lden,p112:e.p112_pk,straatvuil:e.straatvuil_pk,veerkracht:e.veerkracht,opkomst:e.opkomst,wb:b.wb?.totaal}}
 function scoreOf(vals,keys){let s=0,w=0;for(const k of keys){const r=risk(k,vals[k]);if(r==null||!W[k])continue;s+=r*W[k];w+=W[k]}return w?s/w:null}
 function compute(){
  for(const b of Object.values(BU)){
@@ -263,7 +279,7 @@ function areaOf(list){ // samengestelde selectie (wijk/gemeente/alles)
  const bs=list.filter(b=>b.int);const n=bs.reduce((a,b)=>a+b.int.n,0);
  const algs=bs.flatMap(b=>b.algs);const int=aggInt(algs);
  const vals=Object.assign({},int?Object.fromEntries(CINT.map(k=>[k,int[k]])):{});
- for(const k of ['misdrijven','geweld','lbm','socmin','bijstand','p112','straatvuil','veerkracht','opkomst','wb']){let s=0,w=0;for(const b of bs){const v=b.vals[k];if(v==null)continue;s+=v*b.int.n;w+=b.int.n}vals[k]=w?s/w:null}
+ for(const k of IND.map(i=>i.k).filter(k=>!CINT.includes(k))){let s=0,w=0;for(const b of bs){const v=b.vals[k];if(v==null)continue;s+=v*b.int.n;w+=b.int.n}vals[k]=w?s/w:null}
  let sc=0,sw=0;for(const b of bs){if(b.score==null)continue;sc+=b.score*b.int.n;sw+=b.int.n}
  const inw=list.reduce((a,b)=>a+(b.cbs.aantalInwoners||0),0);
  return {int,vals,score:sw?sc/sw:null,algs,inw,buurten:list.length,metBezit:bs.length};
@@ -328,7 +344,7 @@ $('#fGm').onchange=e=>{state.gm=e.target.value;state.wk='';state.bu='';state.alg
 $('#fWk').onchange=e=>{state.wk=e.target.value;state.bu='';state.alg=null;if(state.wk)state.gm=BU[Object.keys(BU).find(c=>BU[c].wijk===state.wk)].gemeente;syncFilters();render(true)};
 $('#fBu').onchange=e=>{state.bu=e.target.value;state.alg=null;if(state.bu){state.wk=BU[state.bu].wijk;state.gm=BU[state.bu].gemeente}syncFilters();render(true)};
 document.querySelectorAll('#lvl button').forEach(bt=>bt.onclick=()=>{state.lvl=bt.dataset.v;document.querySelectorAll('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===bt));$('#mapTitle').textContent=state.lvl==='wk'?'Eindscore per wijk':'Eindscore per buurt';render()});
-$('#fInd').innerHTML='<option value="_score">Kleur: eindscore</option>'+IND.map(i=>`<option value="${i.k}">${esc(i.l)}</option>`).join('');
+$('#fInd').innerHTML='<option value="_score">Kleur: eindscore</option>'+GROUPS.map(g=>`<optgroup label="${GNAME[g]}">`+IND.filter(i=>i.g===g).map(i=>`<option value="${i.k}">${esc(i.l)}</option>`).join('')+'</optgroup>').join('');
 $('#all').onclick=()=>{state.gm='';state.wk='';state.bu='';state.alg=null;syncFilters();render(true)};
 $('#fInd').onchange=e=>{state.ind=e.target.value;render()};
 
@@ -341,6 +357,34 @@ function donut(algs){
  return `<div class="donut"><svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="Complexen per kleur">${segs}<text x="50" y="56" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor">${algs.length}</text></svg>
  <div><div style="font-weight:600;margin-bottom:4px">Complexmonitor</div>${['G','O','R'].map(k=>`<div><i class="dot ${k}"></i>${NAAM[k]}: <b>${c[k]}</b> complexen</div>`).join('')}<div class="sub">Op basis van interne indicatoren</div></div></div>`;
 }
+
+const row=(l,v,n)=>`<div class="ind"><span>${l}${n?` <span class="sub">NL ${n}</span>`:''}</span><span class="v">${v}</span><span></span></div>`;
+const grpH=t=>`<div class="grp"><span>${t}</span></div>`;
+function bgExtra(b){
+ const e=b.ext;let h='';
+ const p=e.politie;
+ if(p){const P=[['1.4.5','Mishandeling'],['1.4.4','Bedreiging'],['1.4.6','Straatroof'],['1.4.3','Openlijk geweld'],['1.1.1','Woninginbraak'],['1.2.3','Fietsdiefstal'],['2.2.1','Vernieling'],['3.1.1','Drugshandel'],['2.1.1','Drugs- en drankoverlast'],['2.4.2','Huisvredebreuk'],['2.6.9','Vuurwerk'],['1.6.1','Brand en ontploffing'],['3.7.1','Discriminatie']];
+  h+=grpH('Politie 2025, aantal misdrijven per soort')+P.filter(([k])=>p[k]!=null).map(([k,l])=>row(l,fmt(p[k],0))).join('');}
+ const r=e.rivm,N=D.rivm_nl||{};
+ if(r){const R=[['b_tevr_won','Tevreden met eigen woning','%'],['b_gel_bu','Ernstige geluidhinder door buren','%'],['b_gel_weg','Ernstige geluidhinder door wegverkeer','%'],['b_sv_weg','Slaapverstoring door wegverkeer','%'],['b_nverk_bu','Geen koele plek buitenshuis bij hitte','%'],['b_vold_br','Voldoet aan beweegrichtlijn','%']];
+  h+=grpH('RIVM Atlas Leefomgeving 2024 (schatting per buurt)')+R.filter(([k])=>r[k]!=null).map(([k,l,u])=>row(l,fmt(r[k])+u,N[k]?fmt(N[k].mean)+u:'')).join('');}
+ const l=e.lucht,c=e.cbs2023,s=e.ses;
+ if(l||c||s){h+=grpH('Milieu, energie en voorzieningen');
+  if(l?.ec!=null)h+=row('Roet (EC) in de lucht',fmt(l.ec,2)+' µg/m³');
+  if(c){if(c.aardgas_m3!=null)h+=row('Gem. aardgasverbruik per woning (2023)',fmt(c.aardgas_m3,0)+' m³');if(c.elektriciteit_kwh!=null)h+=row('Gem. elektriciteit per woning (2023)',fmt(c.elektriciteit_kwh,0)+' kWh');if(c.afst_huisarts_km!=null)h+=row('Afstand tot huisarts',fmt(c.afst_huisarts_km)+' km');if(c.afst_supermarkt_km!=null)h+=row('Afstand tot grote supermarkt',fmt(c.afst_supermarkt_km)+' km')}
+  if(s)h+=row('SES deelscores: welvaart · opleiding · werk',`${fmt(s.welvaart,2)} · ${fmt(s.opleiding,2)} · ${fmt(s.arbeid,2)}`);}
+ return h;
+}
+function gmBlock(gm){
+ const code=D.gemeente_codes?.[gm];const x=D.gemeenten_extra?.[code],nl=D.gemeenten_extra?.NL;if(!x)return'';
+ let h=grpH(`Gemeente ${esc(gm)} (alleen per gemeente beschikbaar)`);
+ const v=x.veilig_thuis?.['2025'],vn=nl?.veilig_thuis?.['2025'];
+ if(v)h+=row('Huiselijk geweld: meldingen Veilig Thuis 2025, per 100.000',fmt(v.meldingen,0),fmt(vn?.meldingen,0))+row('Adviezen Veilig Thuis 2025, per 100.000',fmt(v.adviezen,0),fmt(vn?.adviezen,0))+row('Gestarte casussen 2025, per 100.000',fmt(v.casussen,0),fmt(vn?.casussen,0));
+ const g=x.gezondheid,gn=nl?.gezondheid;
+ if(g){const G=[['gezondheid_goed','Ervaart gezondheid als goed'],['angst_depressie','Psychische klachten (MHI-5 tot en met 76)'],['zwaar_mantelzorg','Zwaar belaste mantelzorgers'],['rokers','Rokers'],['obesitas','Ernstig overgewicht']];
+  h+=G.map(([k,l])=>row(l+' (GGD 2024)',fmt(g[k])+'%',gn?fmt(gn[k])+'%':'')).join('');}
+ return h;
+}
 function renderSide(){
  const list=selList();const single=state.bu?BU[state.bu]:null;
  const A=single?{int:single.int,vals:single.vals,score:single.score,algs:single.algs,inw:single.cbs.aantalInwoners,buurten:1,metBezit:single.int?1:0}:areaOf(list);
@@ -350,12 +394,13 @@ function renderSide(){
  let h=`<div class="score"><div class="big" style="color:var(${colorVar(c)})">${A.score==null?'–':Math.round(A.score)}</div><div class="sel"><span class="pill ${c}">${NAAM[c]}</span><h3 style="margin-top:6px">${esc(title)}</h3><div class="sub">${sub}</div></div></div>`;
  if(A.int){const I=A.int;h+=`<div class="kpis"><div><b>${fmt(I.n,0)}</b><span>woningen</span></div><div><b>${I.complexen}</b><span>complexen</span></div><div><b>${fmt(A.inw,0)}</b><span>inwoners (CBS)</span></div><div><b>${eur(I.bedrag)}</b><span>vervallen saldo</span></div><div><b>${I.bouwjaar}</b><span>gem. bouwjaar</span></div><div><b>${I.leeftijd}</b><span>gem. leeftijd hoofdbewoner <span class="tag f">fictief</span></span></div></div>`;
   h+=donut(A.algs);
-  for(const g of ['Intern','Extern','Beleving']){
-   h+=`<div class="grp"><span>${g==='Beleving'?'Woonbeleving':g+'e indicatoren'}</span><span>waarde · risico</span></div>`;
+  for(const g of GROUPS){
+   h+=`<div class="grp"><span>${GNAME[g]}</span><span>waarde · risico</span></div>`;
    for(const i of IND.filter(x=>x.g===g)){const v=A.vals[i.k];const r=risk(i.k,v);const cc=r==null?'N':r<33.4?'G':r<66.7?'O':'R';
-    h+=`<div class="ind" title="Groen bij ${T[i.k].G}, rood bij ${T[i.k].R}"><span>${esc(i.l)}${srcTag(i,single)}${W[i.k]?'':' <span class="tag">telt niet mee</span>'}</span><span class="v">${fmt(v,i.k==='lbm'?3:1)}${i.u}</span><span class="bar"><i style="width:${r==null?0:Math.max(4,r)}%;background:var(${colorVar(cc)})"></i></span></div>`}
+    h+=`<div class="ind" title="Groen bij ${T[i.k].G}, rood bij ${T[i.k].R}"><span>${esc(i.l)}${srcTag(i,single)}${W[i.k]?'':' <span class="tag">telt niet mee</span>'}</span><span class="v">${fmt(v,i.k==='lbm'||i.k==='ses'?2:i.k==='hg'||i.k==='wmo'?0:1)}${i.u}</span><span class="bar"><i style="width:${r==null?0:Math.max(4,r)}%;background:var(${colorVar(cc)})"></i></span></div>`}
   }
-  if(single){const e=single.ext;h+=`<div class="grp"><span>Achtergrond (CBS 2024, politie 2025)</span></div><div class="ind"><span>65-plussers</span><span class="v">${fmt(single.cbs.percentagePersonen65JaarEnOuder,0)}%</span><span></span></div><div class="ind"><span>Eenpersoonshuishoudens</span><span class="v">${fmt(single.cbs.percentageEenpersoonshuishoudens,0)}%</span><span></span></div><div class="ind"><span>Corporatiewoningen</span><span class="v">${fmt(single.cbs.percHuurwoningenInBezitWoningcorporaties,0)}%</span><span></span></div><div class="ind"><span>Gem. WOZ-waarde</span><span class="v">${single.cbs.gemiddeldeWoningwaarde?'€ '+fmt(single.cbs.gemiddeldeWoningwaarde,0)+'k':'–'}</span><span></span></div>`+(e.misdrijven?`<div class="ind"><span>Misdrijven 2024 → 2025</span><span class="v">${e.misdrijven.tot2024} → ${e.misdrijven.tot2025}</span><span></span></div><div class="ind"><span>Woninginbraken 2025</span><span class="v">${e.misdrijven.woninginbraak}</span><span></span></div>`:'')+(e.lbm?`<div class="ind"><span>Leefbaarometer: overlast en onveiligheid</span><span class="v">${fmt(e.lbm.onv,3)}</span><span></span></div><div class="ind"><span>Leefbaarometer: sociale samenhang</span><span class="v">${fmt(e.lbm.soc,3)}</span><span></span></div>`:'')+(single.wb&&!single.wb.fictief?`<p class="sub" style="padding:4px 14px 12px;margin:0">Woonbeleving komt uit het onderzoek 2025 voor wijk ${esc(single.wb.wijk)}: veiligheid ’s avonds ${fmt(single.wb.veilig_avond)}, netheid ${fmt(single.wb.netheid)}, thuis voelen ${fmt(single.wb.thuis)}.</p>`:'<div style="height:10px"></div>')}
+  if(single){const e=single.ext;h+=`<div class="grp"><span>Achtergrond (CBS 2024, politie 2025)</span></div><div class="ind"><span>65-plussers</span><span class="v">${fmt(single.cbs.percentagePersonen65JaarEnOuder,0)}%</span><span></span></div><div class="ind"><span>Eenpersoonshuishoudens</span><span class="v">${fmt(single.cbs.percentageEenpersoonshuishoudens,0)}%</span><span></span></div><div class="ind"><span>Corporatiewoningen</span><span class="v">${fmt(single.cbs.percHuurwoningenInBezitWoningcorporaties,0)}%</span><span></span></div><div class="ind"><span>Gem. WOZ-waarde</span><span class="v">${single.cbs.gemiddeldeWoningwaarde?'€ '+fmt(single.cbs.gemiddeldeWoningwaarde,0)+'k':'–'}</span><span></span></div>`+(e.misdrijven?`<div class="ind"><span>Misdrijven 2024 → 2025</span><span class="v">${e.misdrijven.tot2024} → ${e.misdrijven.tot2025}</span><span></span></div><div class="ind"><span>Woninginbraken 2025</span><span class="v">${e.misdrijven.woninginbraak}</span><span></span></div>`:'')+(e.lbm?`<div class="ind"><span>Leefbaarometer: overlast en onveiligheid</span><span class="v">${fmt(e.lbm.onv,3)}</span><span></span></div><div class="ind"><span>Leefbaarometer: sociale samenhang</span><span class="v">${fmt(e.lbm.soc,3)}</span><span></span></div>`:'')+bgExtra(single)+(single.wb&&!single.wb.fictief?`<p class="sub" style="padding:4px 14px 12px;margin:0">Woonbeleving komt uit het onderzoek 2025 voor wijk ${esc(single.wb.wijk)}: veiligheid ’s avonds ${fmt(single.wb.veilig_avond)}, netheid ${fmt(single.wb.netheid)}, thuis voelen ${fmt(single.wb.thuis)}.</p>`:'<div style="height:10px"></div>')}
+ {const gmN=single?single.gemeente:state.gm||(state.wk?BU[Object.keys(BU).find(c=>BU[c].wijk===state.wk)].gemeente:'');if(gmN)h+=gmBlock(gmN)}
  }else h+=`<p style="padding:14px">Hier heeft WoonInvest geen woningen. Kies een gekleurde buurt op de kaart.</p>`;
  $('#side').innerHTML=h;
 }
@@ -382,7 +427,7 @@ function renderComplex(){
 // ---- weging ----
 function renderWeights(){
  $('#cutO').value=CUT.O;$('#cutR').value=CUT.R;
- $('#wgrid').innerHTML=['Intern','Extern','Beleving'].map(g=>`<div><h3 style="font-size:16px;margin:8px 0 2px">${g==='Beleving'?'Woonbeleving':g}</h3>`+IND.filter(i=>i.g===g).map(i=>`<div class="w"><span>${esc(i.l)}${srcTag(i,null)}</span><input type="range" min="0" max="5" step="1" value="${W[i.k]}" data-w="${i.k}" aria-label="Gewicht ${esc(i.l)}"><div class="th">gewicht <b data-wv="${i.k}">${W[i.k]}</b> · groen bij <input type="number" step="any" value="${T[i.k].G}" data-g="${i.k}" aria-label="Groen-drempel"> rood bij <input type="number" step="any" value="${T[i.k].R}" data-r="${i.k}" aria-label="Rood-drempel"></div></div>`).join('')+'</div>').join('');
+ $('#wgrid').innerHTML=GROUPS.map(g=>`<div><h3 style="font-size:16px;margin:8px 0 2px">${GNAME[g]}</h3>`+IND.filter(i=>i.g===g).map(i=>`<div class="w"><span>${esc(i.l)}${srcTag(i,null)}</span><input type="range" min="0" max="5" step="1" value="${W[i.k]}" data-w="${i.k}" aria-label="Gewicht ${esc(i.l)}"><div class="th">gewicht <b data-wv="${i.k}">${W[i.k]}</b> · groen bij <input type="number" step="any" value="${T[i.k].G}" data-g="${i.k}" aria-label="Groen-drempel"> rood bij <input type="number" step="any" value="${T[i.k].R}" data-r="${i.k}" aria-label="Rood-drempel"></div></div>`).join('')+'</div>').join('');
  $('#wgrid').querySelectorAll('[data-w]').forEach(x=>x.oninput=()=>{W[x.dataset.w]=+x.value;$(`[data-wv="${x.dataset.w}"]`).textContent=x.value;update()});
  $('#wgrid').querySelectorAll('[data-g]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.g].G=+x.value;update()});
  $('#wgrid').querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.r].R=+x.value;update()});
@@ -400,6 +445,13 @@ const SRC=[
  ['Woonbeleving','Woonbelevingsonderzoek 2025, WoonInvest, wijkniveau Leidschendam-Voorburg; overige gemeenten fictief','Intern, echt (geaggregeerd)','eigen onderzoek'],
  ['Eenheden, bouwjaar, label, huurachterstand','Export eenheden met ALG en CBS-buurtcode; vervallen saldo geaggregeerd per complex','Intern, echt (geaggregeerd)','eigen systeem'],
  ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, onderhoud, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
+ ['Politie, soorten misdrijven','Per buurt uitgesplitst: mishandeling, bedreiging, straatroof, inbraak, fietsdiefstal, drugs, openbare orde (47018NED, 2024-2025)','Open data, echt','dataderden.cbs.nl/ODataApi/odata/47018NED'],
+ ['Huiselijk geweld','Veilig Thuis: meldingen, adviezen en casussen per gemeente (CBS 84847NED, 2025). Per buurt is dit niet openbaar.','Open data, echt (gemeente)','opendata.cbs.nl 84847NED'],
+ ['Woonomgeving, slaap, hitte, groen','RIVM Atlas Leefomgeving, buurtschattingen 2024 uit de Gezondheidsmonitor','Open data, echt','data.rivm.nl/geo/alo/wfs'],
+ ['Luchtkwaliteit en geluid','RIVM GCN-kaarten NO2 en PM2,5 (2024), roet, geluid Lden alle bronnen (2022); gemiddelde van 16 tot 25 punten per buurt','Open data, echt','data.rivm.nl/geo/alo/wms'],
+ ['Sociaal-economische status','CBS SES-WOA per buurt, 2023 (welvaart, opleiding, arbeidsverleden)','Open data, echt','opendata.cbs.nl 86092NED'],
+ ['Wmo, jeugdzorg, energie, voorzieningen','CBS kerncijfers wijken en buurten 2023','Open data, echt','opendata.cbs.nl 85618NED'],
+ ['Gezondheid','GGD/RIVM/CBS Gezondheidsmonitor volwassenen 2024, per gemeente','Open data, echt (gemeente)','opendata.cbs.nl 86137NED'],
  ['112-meldingen','Geen officiële open API per buurt; P2000-feeds zijn onofficieel. Alternatief: politie-incidentcijfers via gemeente','Fictief','p2000 / politie.nl'],
  ['Straatvuil','Meldingen openbare ruimte (MOR) per gemeente, bijvoorbeeld via Fixi of de open data van Den Haag','Fictief','data.overheid.nl'],
  ['Veerkracht','Aedes datacentrum veerkrachtkaarten, alleen voor leden met inlog','Fictief','aedesdatacentrum.nl'],
