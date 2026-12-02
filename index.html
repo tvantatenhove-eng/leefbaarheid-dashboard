@@ -16,6 +16,8 @@
 --g:#2E9E52;--o:#EE8A00;--r:#D2382E;--na:#C9D0DB;--gs:#E3F4EA;--os:#FDF0D9;--rs:#FBE3E1}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.uitleg{margin:0 14px 10px;padding:10px 12px;background:var(--limes);border-left:4px solid var(--lime);border-radius:6px;font-size:13.5px;line-height:1.45}
+
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--cob)}
@@ -392,6 +394,8 @@ function renderSide(){
  const title=single?single.naam:state.wk?wkName(state.wk):state.gm||'Alle buurten met bezit';
  const sub=single?`${esc(wkName(single.wijk))} · ${esc(single.gemeente)} · ${single.code}`:`${A.metBezit} buurten met WoonInvest-bezit`;
  let h=`<div class="score"><div class="big" style="color:var(${colorVar(c)})">${A.score==null?'–':Math.round(A.score)}</div><div class="sel"><span class="pill ${c}">${NAAM[c]}</span><h3 style="margin-top:6px">${esc(title)}</h3><div class="sub">${sub}</div></div></div>`;
+ if(A.score!=null){const dr=IND.map(i=>({i,r:risk(i.k,A.vals[i.k])})).filter(x=>x.r!=null&&W[x.i.k]&&x.r>=50).sort((a,b)=>b.r*W[b.i.k]-a.r*W[a.i.k]).slice(0,3);
+  h+=`<div class="uitleg"><b>Wat betekent ${Math.round(A.score)}?</b> Dit is de risicoscore van 0 tot 100: hoe hoger, hoe meer aandacht het gebied vraagt. Onder ${CUT.O} is groen, van ${CUT.O} tot ${CUT.R} oranje, vanaf ${CUT.R} rood. De score is het gewogen gemiddelde van alle indicatoren hieronder; elke indicator telt mee van 0 (op of onder de groengrens) tot 100 (op of boven de roodgrens).${dr.length?` Drijft de score nu vooral omhoog: ${dr.map(x=>esc(x.i.l.replace(/ \(.*\)$/,''))).join(', ')}.`:''}</div>`}
  if(A.int){const I=A.int;h+=`<div class="kpis"><div><b>${fmt(I.n,0)}</b><span>woningen</span></div><div><b>${I.complexen}</b><span>complexen</span></div><div><b>${fmt(A.inw,0)}</b><span>inwoners (CBS)</span></div><div><b>${eur(I.bedrag)}</b><span>vervallen saldo</span></div><div><b>${I.bouwjaar}</b><span>gem. bouwjaar</span></div><div><b>${I.leeftijd}</b><span>gem. leeftijd hoofdbewoner <span class="tag f">fictief</span></span></div></div>`;
   h+=donut(A.algs);
   for(const g of GROUPS){
