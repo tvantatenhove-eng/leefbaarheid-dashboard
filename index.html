@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<title>Leefbaarheidsmonitor WoonInvest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* VOICE work: werkscherm voor consulenten leefbaarheid en wijkbeheerders
+   IDEA de stoplichtkaart van de buurtmonitor in de huisstijl van WoonInvest
+   PICTURE de kaart met buurten in groen/oranje/rood naast de scorekaart van de selectie
+   COLOUR wit, navy #002E5D, limoen #CEDC00 als accent, lichtgrijsblauw #EEF2F7 vlakken; stoplicht alleen voor status
+   TYPE Arial bold voor koppen, Arial voor tekst (zoals de WoonInvest-presentaties)
+   LAYOUT navy kopband met logo en filters; kaart 3/5 links, scorekaart 2/5 rechts; daaronder complexen, weging, bronnen */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#16233A;--mut:#5A6778;--line:#D9DFE7;--zone:#EEF2F7;--cob:#002E5D;--cobink:#ffffff;--lime:#CEDC00;--limes:#F4F7CC;
+--g:#2E9E52;--o:#EE8A00;--r:#D2382E;--na:#C9D0DB;--gs:#E3F4EA;--os:#FDF0D9;--rs:#FBE3E1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--cob)}
+.strip h1{color:#fff}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.strip{background:var(--cob);color:var(--cobink);padding-block:18px 16px}
+.strip .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;max-width:1400px;margin:auto}
+.strip h1{font-size:clamp(26px,3vw,36px);font-weight:700}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{background:#fff;border-radius:12px;padding:8px 12px;display:grid;place-items:center;border:3px solid var(--lime)}
+.logo img{height:38px;width:auto;display:block}
+.eyebrow{color:var(--lime);font-weight:700;font-size:12px;letter-spacing:.06em;margin:0 0 4px!important;opacity:1!important}
+.out{font:inherit;font-size:13px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 10px;cursor:pointer;align-self:end}
+.strip p{margin:4px 0 0;opacity:.85;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters label{display:grid;gap:3px;font-size:13px;opacity:.95}
+select,input[type=number]{font:inherit;font-size:15px;padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:150px}
+.strip select{border-color:transparent}
+.panel{box-shadow:0 1px 0 var(--line)}
+.ph{background:var(--zone);border-radius:10px 10px 0 0}
+#login{position:fixed;inset:0;z-index:5000;background:var(--cob);display:grid;place-items:center;padding:24px max(5vw,16px)}
+#login form{background:#fff;border-radius:14px;padding:28px;width:min(400px,100%);display:grid;gap:14px;border-top:8px solid var(--lime)}
+#login img{height:56px;width:auto;justify-self:start}
+#login label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--cob)}
+#login input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:7px}
+#login input:focus{outline:2px solid var(--lime);border-color:var(--cob)}
+#login .btn{background:var(--lime);color:var(--cob);border-color:var(--lime)}
+#lerr{color:var(--r);font-size:14px;min-height:1.2em;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+.wrap{max-width:1400px;margin:auto}
+.main{display:grid;gap:18px;padding-block:18px}
+@media(min-width:980px){.main{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.main>section:first-child{position:sticky;top:12px}}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:18px;font-weight:700}
+#map{height:clamp(380px,62vh,640px);border-radius:0 0 10px 10px;background:var(--zone)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:8px 14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.G{background:var(--g)}.O{background:var(--o)}.R{background:var(--r)}.N{background:var(--na)}
+.score{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 14px;border-bottom:1px solid var(--line)}
+.big{font:600 clamp(54px,6vw,72px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px;color:#fff}
+.pill.G{background:var(--g)}.pill.O{background:var(--o)}.pill.R{background:var(--r)}.pill.N{background:var(--na);color:var(--ink)}
+.sel h3{font-size:22px;font-weight:600}
+.sub{color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kpis div{background:var(--bg);padding:10px 14px}
+.kpis b{display:block;font:600 20px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.kpis span{font-size:12.5px;color:var(--mut)}
+.grp{padding:10px 14px 4px;font-weight:600;font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.ind{display:grid;grid-template-columns:minmax(0,1fr) 72px 90px;gap:10px;align-items:center;padding:5px 14px;font-size:14px}
+.ind .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--zone);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.tag{font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
+.tag.f{border-color:var(--o);color:var(--o)}
+.tag.o{border-color:var(--cob);color:var(--cob)}
+.donut{display:flex;align-items:center;gap:14px;padding:12px 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--mut);position:sticky;top:0;background:var(--bg)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{background:var(--zone);outline:2px solid var(--cob);outline-offset:-2px}
+.shv{display:inline-flex;gap:3px}.shv span{width:18px;height:18px;border-radius:4px;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.detail{display:grid;gap:14px;padding:14px}
+@media(min-width:800px){.detail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h4{margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:15px}
+.card p{margin:6px 0;font-size:14px}
+.sect{padding-block:8px 18px}
+.wgrid{display:grid;gap:0 22px}
+@media(min-width:900px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.w{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.w input[type=range]{width:100%;accent-color:var(--cob);height:28px}
+.w .th{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.w .th input{min-width:0;width:74px;padding:3px 6px;font-size:13px}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:7px;border:1px solid var(--cob);background:var(--cob);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.prose{max-width:75ch}.prose p,.prose li{font-size:15px}
+.note{background:var(--limes);border-left:4px solid var(--lime);padding:10px 14px;border-radius:6px;font-size:14px;margin:0}
+#loading{padding:40px 0;color:var(--mut)}
+/* Leaflet kern-css (ingesloten) */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;font:13px Arial,Helvetica,sans-serif}
+.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}
+.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important;mix-blend-mode:plus-lighter}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-tooltip-pane{z-index:650}
+.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:move}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-top .leaflet-control{margin-top:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-bottom .leaflet-control{margin-bottom:6px}
+.leaflet-bar{border-radius:6px;border:1px solid var(--line);overflow:hidden}
+.leaflet-bar a{display:block;width:32px;height:32px;line-height:30px;text-align:center;text-decoration:none;background:var(--bg);color:var(--ink);font-size:18px;border-bottom:1px solid var(--line)}
+.leaflet-bar a:last-child{border-bottom:0}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--bg) 85%,transparent);padding:0 6px;font-size:11px;color:var(--mut)}
+.leaflet-control-attribution a{color:inherit}
+.leaflet-tooltip{position:absolute;padding:6px 9px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:13px}
+.leaflet-container a.leaflet-control-zoom-in,.leaflet-container a.leaflet-control-zoom-out{font:600 18px/30px Arial,Helvetica,sans-serif}
+@media(max-width:600px){.ind{grid-template-columns:minmax(0,1fr) 64px 60px}select{min-width:0;width:100%}.filters{display:grid;grid-template-columns:1fr 1fr;width:100%}.filters label:first-child{grid-column:1/-1}th,td{padding:6px 6px}}
+</style>
+
+<div id="login">
+  <form id="lform" autocomplete="on">
+    <img src="data:image/png;base64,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" alt="WoonInvest">
+    <div><h2 style="font-size:24px">Leefbaarheidsmonitor</h2><p class="sub" style="margin:4px 0 0">Log in om het dashboard te openen.</p></div>
+    <label>Gebruikersnaam<input id="luser" name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label>Wachtwoord<input id="lpw" name="password" type="password" autocomplete="current-password" required></label>
+    <p id="lerr" role="alert"></p>
+    <button class="btn" id="lbtn">Inloggen</button>
+    <p class="sub" style="margin:0">De gegevens zijn versleuteld en alleen met deze inlog te openen.</p>
+  </form>
+</div>
+<header class="strip gut">
+  <div class="row">
+    <div class="brand">
+      <div class="logo"><img src="data:image/png;base64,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" alt="WoonInvest"></div>
+      <div>
+        <p class="eyebrow">LEEFBAARHEID · WIJKBEHEER</p>
+        <h1>Leefbaarheidsmonitor</h1>
+        <p>Testversie. Echte buurtgrenzen en open data, interne gegevens grotendeels fictief.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <label>Gemeente<select id="fGm"></select></label>
+      <label>Wijk<select id="fWk"></select></label>
+      <label>Buurt<select id="fBu"></select></label>
+      <button class="out" id="logout" type="button">Uitloggen</button>
+    </div>
+  </div>
+</header>
+
+<main class="gut">
+<div class="wrap">
+  <p id="loading">Gegevens laden…</p>
+  <div class="main" id="app" hidden>
+    <section class="panel">
+      <div class="ph">
+        <h2 id="mapTitle">Eindscore per buurt</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="seg" id="lvl"><button data-v="bu" aria-pressed="true">Buurt</button><button data-v="wk" aria-pressed="false">Wijk</button></div>
+          <select id="fInd" aria-label="Kleur de kaart op"></select>
+        </div>
+      </div>
+      <div id="map"></div>
+      <div class="legend"><span><i class="dot G"></i>Groen</span><span><i class="dot O"></i>Oranje</span><span><i class="dot R"></i>Rood</span><span><i class="dot N"></i>Geen WoonInvest-bezit of geen data</span><span id="bgNote"></span></div>
+    </section>
+    <section class="panel" id="side"></section>
+  </div>
+
+  <section class="panel" id="cplx" hidden style="margin-bottom:18px">
+    <div class="ph"><h2 id="cTitle">Complexen (ALG)</h2><span class="sub">Klik een complex voor schouwrapport, plaatsingen en onderhoud</span></div>
+    <div class="scroll" style="max-height:460px"><table id="cTable"></table></div>
+    <div id="cDetail"></div>
+  </section>
+
+  <section class="sect" id="weging" hidden>
+    <div class="ph" style="padding-inline:0;border:0"><h2>Weging en drempels</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="reset">Standaard herstellen</button></div></div>
+    <p class="sub" style="margin:0 0 10px">Per indicator: gewicht (0 = telt niet mee) en de waarden waarop hij groen en rood is. Kleurgrenzen van de eindscore:
+      groen onder <input type="number" id="cutO" step="1" style="width:70px;min-width:0"> en rood vanaf <input type="number" id="cutR" step="1" style="width:70px;min-width:0">.</p>
+    <div class="wgrid" id="wgrid"></div>
+  </section>
+
+  <section class="sect prose" id="methode" hidden>
+    <h2 style="margin-bottom:8px">Zo wordt de score berekend</h2>
+    <p>Elke indicator wordt omgezet naar een risicoscore van 0 tot 100. Op of onder de groen-drempel is dat 0, op of boven de rood-drempel 100, daartussen loopt het lineair op. Voor indicatoren waar hoger beter is (zoals de Leefbaarometer of het rapportcijfer) liggen de drempels andersom.</p>
+    <p>De eindscore van een buurt is het gewogen gemiddelde van de risicoscores. Ontbreekt een indicator voor een buurt (bijvoorbeeld door CBS-geheimhouding bij kleine buurten), dan telt hij niet mee en worden de overige gewichten opnieuw verdeeld. Een buurt is groen onder de eerste kleurgrens, rood vanaf de tweede, en oranje daartussen.</p>
+    <p>Interne indicatoren worden per complex (ALG) berekend en naar buurt opgeteld, gewogen naar het aantal woningen. Een complex krijgt een eigen kleur op basis van alleen de interne indicatoren. Op wijkniveau is de score het gemiddelde van de buurten, gewogen naar het aantal WoonInvest-woningen.</p>
+    <p class="note">Huurachterstanden zijn alleen getoond als totaal per complex en bedragen pas vanaf 3 huishoudens met achterstand. Er staan geen namen, adressen of huisnummers in dit dashboard.</p>
+  </section>
+
+  <section class="sect" id="bronnen" hidden>
+    <h2 style="margin-bottom:10px">Bronnen</h2>
+    <div class="scroll"><table id="srcTable"></table></div>
+  </section>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=1)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:0});
+const eur=v=>v==null?'–':'€ '+Math.round(v).toLocaleString('nl-NL');
+
+// indicatoren: groep, bron-type (i=intern echt, f=fictief, o=open data), groen- en rood-drempel
+const IND=[
+ {k:'achterstand',g:'Intern',l:'Huishoudens met huurachterstand',u:'%',src:'i',G:8,R:16,w:3},
+ {k:'mutatie',g:'Intern',l:'Mutatiegraad',u:'%',src:'f',G:6,R:11,w:2},
+ {k:'overlast',g:'Intern',l:'Overlastmeldingen per 100 woningen',u:'',src:'f',G:3,R:8,w:3},
+ {k:'fraude',g:'Intern',l:'Woonfraudedossiers per 100 woningen',u:'',src:'f',G:.5,R:2,w:1},
+ {k:'kwetsbaar',g:'Intern',l:'Kwetsbare plaatsingen (aandeel verhuringen 2 jaar)',u:'%',src:'f',G:20,R:40,w:2},
+ {k:'schouw',g:'Intern',l:'Schouw Schoon-Heel-Veilig',u:'',src:'f',G:20,R:60,w:3},
+ {k:'misdrijven',g:'Extern',l:'Geregistreerde misdrijven per 1.000 inwoners (2025)',u:'',src:'o',G:35,R:75,w:2},
+ {k:'geweld',g:'Extern',l:'Geweld en vernieling per 1.000 inwoners (2025)',u:'',src:'o',G:6,R:14,w:2},
+ {k:'lbm',g:'Extern',l:'Leefbaarometer 2024, afwijking van NL',u:'',src:'o',G:.10,R:-.10,w:3},
+ {k:'socmin',g:'Extern',l:'Huishoudens rond sociaal minimum',u:'%',src:'o',G:5,R:13,w:2},
+ {k:'bijstand',g:'Extern',l:'Bijstandsuitkeringen per 1.000 inwoners',u:'',src:'o',G:15,R:55,w:1},
+ {k:'p112',g:'Extern',l:'112-meldingen per 1.000 inwoners',u:'',src:'f',G:18,R:32,w:1},
+ {k:'straatvuil',g:'Extern',l:'Meldingen straatvuil per 1.000 inwoners',u:'',src:'f',G:14,R:28,w:1},
+ {k:'veerkracht',g:'Extern',l:'Veerkracht (Aedes-stijl, 1 tot 5)',u:'',src:'f',G:4,R:2,w:1},
+ {k:'opkomst',g:'Extern',l:'Opkomst verkiezingen',u:'%',src:'f',G:78,R:62,w:0},
+ {k:'wb',g:'Beleving',l:'Woonbeleving, score leefbaarheid',u:'',src:'wb',G:7,R:6.5,w:3},
+];
+const CINT=['achterstand','mutatie','overlast','fraude','kwetsbaar','schouw'];
+let W={},T={},CUT={O:35,R:60};
+const DEF=()=>{W={};T={};IND.forEach(i=>{W[i.k]=i.w;T[i.k]={G:i.G,R:i.R}});CUT={O:35,R:60}};
+DEF();
+try{const s=JSON.parse(localStorage.getItem('lbm-weging')||'null');if(s){Object.assign(W,s.W);Object.assign(T,s.T);Object.assign(CUT,s.CUT)}}catch(e){}
+const save=()=>{try{localStorage.setItem('lbm-weging',JSON.stringify({W,T,CUT}))}catch(e){}};
+
+const risk=(k,v)=>{if(v==null||isNaN(v))return null;const {G,R}=T[k];if(G===R)return v>=R?100:0;const t=(v-G)/(R-G);return Math.max(0,Math.min(1,t))*100};
+const col=s=>s==null?'N':s<CUT.O?'G':s<CUT.R?'O':'R';
+const NAAM={G:'Groen',O:'Oranje',R:'Rood',N:'Geen data'};
+const SV={G:0,O:50,R:100};
+
+let D,BU={},ALG=[],state={gm:'',wk:'',bu:'',lvl:'bu',ind:'_score',alg:null};
+
+// ---- aggregatie ----
+function aggInt(list){
+ const n=list.reduce((a,c)=>a+c.n,0);if(!n)return null;
+ const sum=f=>list.reduce((a,c)=>a+f(c),0);
+ const mut2=sum(c=>c.mutaties2j);
+ return {n,complexen:list.length,
+  achterstand:sum(c=>(c.achterstand.pct||0)*c.n)/n,
+  mutatie:sum(c=>c.mutatie*c.n)/n,
+  overlast:sum(c=>c.overlast)/n*100,
+  fraude:sum(c=>c.fraude_dossiers)/n*100,
+  kwetsbaar:mut2?sum(c=>c.kwetsbaar.totaal)/mut2*100:0,
+  schouw:sum(c=>(SV[c.schouw.Schoon.kleur]+SV[c.schouw.Heel.kleur]+SV[c.schouw.Veilig.kleur])/3*c.n)/n,
+  bedrag:sum(c=>c.achterstand.bedrag||0),nAch:sum(c=>c.achterstand.n),
+  kwTot:sum(c=>c.kwetsbaar.totaal),overlastTot:sum(c=>c.overlast),fraudeM:sum(c=>c.fraude_meldingen),
+  bouwjaar:Math.round(sum(c=>(c.bouwjaar||1970)*c.n)/n),leeftijd:Math.round(sum(c=>c.leeftijd*c.n)/n)};
+}
+function extVals(b){const e=b.ext;return{misdrijven:e.misdrijven_pk,geweld:e.geweld_vernieling_pk,lbm:e.lbm?.afw,socmin:e.sociaal_minimum,bijstand:e.bijstand_pk,p112:e.p112_pk,straatvuil:e.straatvuil_pk,veerkracht:e.veerkracht,opkomst:e.opkomst,wb:b.wb?.totaal}}
+function scoreOf(vals,keys){let s=0,w=0;for(const k of keys){const r=risk(k,vals[k]);if(r==null||!W[k])continue;s+=r*W[k];w+=W[k]}return w?s/w:null}
+function compute(){
+ for(const b of Object.values(BU)){
+  b.int=aggInt(b.algs);
+  b.vals=Object.assign({},extVals(b),b.int?Object.fromEntries(CINT.map(k=>[k,b.int[k]])):{});
+  b.score=b.int?scoreOf(b.vals,IND.map(i=>i.k)):null;
+ }
+ for(const a of ALG){a.vals={achterstand:a.achterstand.pct,mutatie:a.mutatie,overlast:a.overlast/a.n*100,fraude:a.fraude_dossiers/a.n*100,kwetsbaar:a.kwetsbaar.pct,schouw:(SV[a.schouw.Schoon.kleur]+SV[a.schouw.Heel.kleur]+SV[a.schouw.Veilig.kleur])/3};a.score=scoreOf(a.vals,CINT)}
+}
+function areaOf(list){ // samengestelde selectie (wijk/gemeente/alles)
+ const bs=list.filter(b=>b.int);const n=bs.reduce((a,b)=>a+b.int.n,0);
+ const algs=bs.flatMap(b=>b.algs);const int=aggInt(algs);
+ const vals=Object.assign({},int?Object.fromEntries(CINT.map(k=>[k,int[k]])):{});
+ for(const k of ['misdrijven','geweld','lbm','socmin','bijstand','p112','straatvuil','veerkracht','opkomst','wb']){let s=0,w=0;for(const b of bs){const v=b.vals[k];if(v==null)continue;s+=v*b.int.n;w+=b.int.n}vals[k]=w?s/w:null}
+ let sc=0,sw=0;for(const b of bs){if(b.score==null)continue;sc+=b.score*b.int.n;sw+=b.int.n}
+ const inw=list.reduce((a,b)=>a+(b.cbs.aantalInwoners||0),0);
+ return {int,vals,score:sw?sc/sw:null,algs,inw,buurten:list.length,metBezit:bs.length};
+}
+const wijkScore=wk=>areaOf(Object.values(BU).filter(b=>b.wijk===wk)).score;
+
+// ---- kaart ----
+let map,layers={},gmLayer;
+function dec(polys){return polys.map(p=>p.map(r=>{let x=0,y=0;return r.map(([dx,dy])=>{x+=dx;y+=dy;return[y/1e4,x/1e4]})}))}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function colorVar(c){return {G:'--g',O:'--o',R:'--r',N:'--na'}[c]}
+function resolved(v){const el=document.createElement('i');el.style.color=`var(${v})`;document.body.appendChild(el);const c=getComputedStyle(el).color;el.remove();return c}
+function initMap(){
+ map=L.map('map',{zoomSnap:.25,attributionControl:true}).setView([52.08,4.38],12);
+ const tiles=L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Kaart: PDOK BRT · Grenzen: CBS Wijk- en buurtkaart 2024'});
+ let ok=false;tiles.on('tileload',()=>{ok=true;$('#bgNote').textContent=''});tiles.addTo(map);
+ setTimeout(()=>{if(!ok)$('#bgNote').textContent='Achtergrondkaart niet beschikbaar in deze weergave; online (GitHub Pages) wel.'},4000);
+ gmLayer=L.layerGroup().addTo(map);
+ for(const [c,n,g] of D.geo.gm){L.polygon(dec(g),{color:resolved('--mut'),weight:1,dashArray:'4 4',fillColor:resolved('--zone'),fillOpacity:.35,interactive:false}).addTo(gmLayer)}
+ for(const b of Object.values(BU)){
+  const p=L.polygon(dec(D.geo.bu[b.code]),{weight:1}).addTo(map);
+  p.on('click',()=>{state.bu=b.code;state.wk=b.wijk;state.gm=b.gemeente;state.alg=null;syncFilters();render(true)});
+  layers[b.code]=p;
+ }
+ fit();
+}
+function indVal(b){if(state.ind==='_score')return state.lvl==='wk'?wijkScore(b.wijk):b.score;const v=b.vals[state.ind];return b.int?risk(state.ind,v):null}
+function paint(){
+ const C={G:resolved('--g'),O:resolved('--o'),R:resolved('--r'),N:resolved('--na')},ink=resolved('--ink');
+ const wkS={};
+ for(const b of Object.values(BU)){
+  const s=state.ind==='_score'&&state.lvl==='wk'?(wkS[b.wijk]??=wijkScore(b.wijk)):indVal(b);
+  const c=b.int?col(s):'N';
+  const sel=state.bu===b.code||(!state.bu&&state.wk&&b.wijk===state.wk);
+  layers[b.code].setStyle({fillColor:C[c],fillOpacity:b.int?.62:.25,color:sel?resolved('--cob'):'#ffffff',weight:sel?2.5:1});
+  const raw=state.ind==='_score'?null:b.vals[state.ind];const ii=IND.find(i=>i.k===state.ind);
+  layers[b.code].bindTooltip(`<b>${esc(b.naam)}</b><br>${esc(wkName(b.wijk))}<br>`+(b.int?`${state.ind==='_score'?'Score '+fmt(s,0):esc(ii.l)+': '+fmt(raw,2)} · ${NAAM[c]}<br>${b.int.n} woningen in ${b.int.complexen} complexen`:'Geen WoonInvest-bezit'),{sticky:true});
+  if(sel)layers[b.code].bringToFront();
+ }
+}
+function fit(){const ids=selList().map(b=>b.code);const g=L.featureGroup(ids.map(i=>layers[i]));if(ids.length)map.fitBounds(g.getBounds(),{padding:[20,20],maxZoom:14})}
+
+// ---- filters ----
+const wkName=c=>D.wijken.find(w=>w.code===c)?.naam||c;
+function selList(){const all=Object.values(BU);if(state.bu)return[BU[state.bu]];if(state.wk)return all.filter(b=>b.wijk===state.wk);if(state.gm)return all.filter(b=>b.gemeente===state.gm);return all.filter(b=>b.int)}
+function syncFilters(){
+ const all=Object.values(BU).filter(b=>b.int);
+ const gms=[...new Set(all.map(b=>b.gemeente))].sort();
+ $('#fGm').innerHTML='<option value="">Alle</option>'+gms.map(g=>`<option ${g===state.gm?'selected':''}>${esc(g)}</option>`).join('');
+ const wks=[...new Set(all.filter(b=>!state.gm||b.gemeente===state.gm).map(b=>b.wijk))].sort((a,b)=>wkName(a).localeCompare(wkName(b)));
+ $('#fWk').innerHTML='<option value="">Alle</option>'+wks.map(w=>`<option value="${w}" ${w===state.wk?'selected':''}>${esc(wkName(w))}</option>`).join('');
+ const bus=all.filter(b=>(!state.gm||b.gemeente===state.gm)&&(!state.wk||b.wijk===state.wk)).sort((a,b)=>a.naam.localeCompare(b.naam));
+ $('#fBu').innerHTML='<option value="">Alle</option>'+bus.map(b=>`<option value="${b.code}" ${b.code===state.bu?'selected':''}>${esc(b.naam)}</option>`).join('');
+}
+$('#fGm').onchange=e=>{state.gm=e.target.value;state.wk='';state.bu='';state.alg=null;syncFilters();render(true)};
+$('#fWk').onchange=e=>{state.wk=e.target.value;state.bu='';state.alg=null;if(state.wk)state.gm=BU[Object.keys(BU).find(c=>BU[c].wijk===state.wk)].gemeente;syncFilters();render(true)};
+$('#fBu').onchange=e=>{state.bu=e.target.value;state.alg=null;if(state.bu){state.wk=BU[state.bu].wijk;state.gm=BU[state.bu].gemeente}syncFilters();render(true)};
+document.querySelectorAll('#lvl button').forEach(bt=>bt.onclick=()=>{state.lvl=bt.dataset.v;document.querySelectorAll('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===bt));$('#mapTitle').textContent=state.lvl==='wk'?'Eindscore per wijk':'Eindscore per buurt';render()});
+$('#fInd').innerHTML='<option value="_score">Kleur: eindscore</option>'+IND.map(i=>`<option value="${i.k}">${esc(i.l)}</option>`).join('');
+$('#fInd').onchange=e=>{state.ind=e.target.value;render()};
+
+// ---- zijpaneel ----
+function srcTag(i,b){const f=i.src==='f'||(i.src==='wb'&&b&&b.wb?.fictief)||(i.src==='wb'&&!b);return f?'<span class="tag f">fictief</span>':i.src==='o'?'<span class="tag o">open data</span>':i.src==='wb'?'<span class="tag">WBO 2025</span>':'<span class="tag">intern</span>'}
+function donut(algs){
+ const c={G:0,O:0,R:0};algs.forEach(a=>c[col(a.score)]++);const t=algs.length||1;let a0=0;const R=42,cx=50,cy=50;
+ const C={G:'var(--g)',O:'var(--o)',R:'var(--r)'};
+ const segs=['G','O','R'].map(k=>{const f=c[k]/t;if(!f)return'';if(f>=.999)return`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${C[k]}" stroke-width="14"/>`;const a1=a0+f*2*Math.PI;const p=(a)=>[cx+R*Math.sin(a),cy-R*Math.cos(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);const d=`M${x0} ${y0}A${R} ${R} 0 ${f>.5?1:0} 1 ${x1} ${y1}`;a0=a1;return`<path d="${d}" fill="none" stroke="${C[k]}" stroke-width="14"/>`}).join('');
+ return `<div class="donut"><svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="Complexen per kleur">${segs}<text x="50" y="56" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor">${algs.length}</text></svg>
+ <div><div style="font-weight:600;margin-bottom:4px">Complexmonitor</div>${['G','O','R'].map(k=>`<div><i class="dot ${k}"></i>${NAAM[k]}: <b>${c[k]}</b> complexen</div>`).join('')}<div class="sub">Op basis van interne indicatoren</div></div></div>`;
+}
+function renderSide(){
+ const list=selList();const single=state.bu?BU[state.bu]:null;
+ const A=single?{int:single.int,vals:single.vals,score:single.score,algs:single.algs,inw:single.cbs.aantalInwoners,buurten:1,metBezit:single.int?1:0}:areaOf(list);
+ const c=A.int?col(A.score):'N';
+ const title=single?single.naam:state.wk?wkName(state.wk):state.gm||'Alle buurten met bezit';
+ const sub=single?`${esc(wkName(single.wijk))} · ${esc(single.gemeente)} · ${single.code}`:`${A.metBezit} buurten met WoonInvest-bezit`;
+ let h=`<div class="score"><div class="big" style="color:var(${colorVar(c)})">${A.score==null?'–':Math.round(A.score)}</div><div class="sel"><span class="pill ${c}">${NAAM[c]}</span><h3 style="margin-top:6px">${esc(title)}</h3><div class="sub">${sub}</div></div></div>`;
+ if(A.int){const I=A.int;h+=`<div class="kpis"><div><b>${fmt(I.n,0)}</b><span>woningen</span></div><div><b>${I.complexen}</b><span>complexen</span></div><div><b>${fmt(A.inw,0)}</b><span>inwoners (CBS)</span></div><div><b>${eur(I.bedrag)}</b><span>vervallen saldo</span></div><div><b>${I.bouwjaar}</b><span>gem. bouwjaar</span></div><div><b>${I.leeftijd}</b><span>gem. leeftijd hoofdbewoner <span class="tag f">fictief</span></span></div></div>`;
+  h+=donut(A.algs);
+  for(const g of ['Intern','Extern','Beleving']){
+   h+=`<div class="grp"><span>${g==='Beleving'?'Woonbeleving':g+'e indicatoren'}</span><span>waarde · risico</span></div>`;
+   for(const i of IND.filter(x=>x.g===g)){const v=A.vals[i.k];const r=risk(i.k,v);const cc=r==null?'N':r<33.4?'G':r<66.7?'O':'R';
+    h+=`<div class="ind" title="Groen bij ${T[i.k].G}, rood bij ${T[i.k].R}"><span>${esc(i.l)}${srcTag(i,single)}${W[i.k]?'':' <span class="tag">telt niet mee</span>'}</span><span class="v">${fmt(v,i.k==='lbm'?3:1)}${i.u}</span><span class="bar"><i style="width:${r==null?0:Math.max(4,r)}%;background:var(${colorVar(cc)})"></i></span></div>`}
+  }
+  if(single){const e=single.ext;h+=`<div class="grp"><span>Achtergrond (CBS 2024, politie 2025)</span></div><div class="ind"><span>65-plussers</span><span class="v">${fmt(single.cbs.percentagePersonen65JaarEnOuder,0)}%</span><span></span></div><div class="ind"><span>Eenpersoonshuishoudens</span><span class="v">${fmt(single.cbs.percentageEenpersoonshuishoudens,0)}%</span><span></span></div><div class="ind"><span>Corporatiewoningen</span><span class="v">${fmt(single.cbs.percHuurwoningenInBezitWoningcorporaties,0)}%</span><span></span></div><div class="ind"><span>Gem. WOZ-waarde</span><span class="v">${single.cbs.gemiddeldeWoningwaarde?'€ '+fmt(single.cbs.gemiddeldeWoningwaarde,0)+'k':'–'}</span><span></span></div>`+(e.misdrijven?`<div class="ind"><span>Misdrijven 2024 → 2025</span><span class="v">${e.misdrijven.tot2024} → ${e.misdrijven.tot2025}</span><span></span></div><div class="ind"><span>Woninginbraken 2025</span><span class="v">${e.misdrijven.woninginbraak}</span><span></span></div>`:'')+(e.lbm?`<div class="ind"><span>Leefbaarometer: overlast en onveiligheid</span><span class="v">${fmt(e.lbm.onv,3)}</span><span></span></div><div class="ind"><span>Leefbaarometer: sociale samenhang</span><span class="v">${fmt(e.lbm.soc,3)}</span><span></span></div>`:'')+(single.wb&&!single.wb.fictief?`<p class="sub" style="padding:4px 14px 12px;margin:0">Woonbeleving komt uit het onderzoek 2025 voor wijk ${esc(single.wb.wijk)}: veiligheid ’s avonds ${fmt(single.wb.veilig_avond)}, netheid ${fmt(single.wb.netheid)}, thuis voelen ${fmt(single.wb.thuis)}.</p>`:'<div style="height:10px"></div>')}
+ }else h+=`<p style="padding:14px">Hier heeft WoonInvest geen woningen. Kies een gekleurde buurt op de kaart.</p>`;
+ $('#side').innerHTML=h;
+}
+
+// ---- complexen ----
+const shv=a=>`<span class="shv">${['Schoon','Heel','Veilig'].map(d=>`<span class="${a.schouw[d].kleur}" title="${d}: ${NAAM[a.schouw[d].kleur]}">${d[0]}</span>`).join('')}</span>`;
+function renderComplex(){
+ const list=selList().flatMap(b=>b.algs).sort((a,b)=>(b.score??0)-(a.score??0));
+ $('#cTitle').textContent=`Complexen (ALG) · ${list.length}`;
+ $('#cTable').innerHTML=`<thead><tr><th>Status</th><th>ALG</th><th>Buurt</th><th>Type</th><th class="num">Won.</th><th class="num">Bouwjaar</th><th>Label</th><th class="num">Achterst.</th><th class="num">Mutatie</th><th class="num">Overlast</th><th class="num">Kwetsb.</th><th>Schouw</th></tr></thead><tbody>`+
+ list.map(a=>`<tr data-a="${a.alg}" class="${state.alg===a.alg?'on':''}"><td><span class="pill ${col(a.score)}">${Math.round(a.score)}</span></td><td>${a.alg}</td><td>${esc(BU[a.buurt].naam)}</td><td>${esc(a.soort)}</td><td class="num">${a.n}</td><td class="num">${a.bouwjaar??'–'}</td><td>${esc(a.label??'–')}</td><td class="num">${fmt(a.achterstand.pct)}%</td><td class="num">${fmt(a.mutatie)}%</td><td class="num">${a.overlast}</td><td class="num">${a.kwetsbaar.totaal}</td><td>${shv(a)}</td></tr>`).join('')+'</tbody>';
+ $('#cTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{state.alg=tr.dataset.a===state.alg?null:tr.dataset.a;renderComplex()});
+ const a=ALG.find(x=>x.alg===state.alg);
+ $('#cDetail').innerHTML=a?`<div class="detail">
+  <div class="card"><h4>Schouwrapport wijkbeheer <span class="tag f">fictief</span></h4><p class="sub">Schouw ${a.schouw_datum.split('-').reverse().join('-')}</p>${['Schoon','Heel','Veilig'].map(d=>`<p><span class="pill ${a.schouw[d].kleur}">${d}</span> ${esc(a.schouw[d].opmerking)}</p>`).join('')}</div>
+  <div class="card"><h4>Bewoners en verhuur</h4>
+   <p>Huurachterstand: <b>${a.achterstand.n}</b> huishoudens (${fmt(a.achterstand.pct)}%)${a.achterstand.bedrag!=null?', samen '+eur(a.achterstand.bedrag):''}. Betalingsregeling: ${a.achterstand.regeling}.${a.achterstand.deurwaarder!=null?' Bij deurwaarder: '+a.achterstand.deurwaarder+'.':''} <span class="tag">intern</span></p>
+   <p>Mutatiegraad ${fmt(a.mutatie)}%, opzeggingsgraad ${fmt(a.opzegging)}%, ${a.mutaties2j} verhuringen in 2 jaar. <span class="tag f">fictief</span></p>
+   <p>Kwetsbare plaatsingen: <b>${a.kwetsbaar.totaal}</b> (${fmt(a.kwetsbaar.pct,0)}% van verhuringen): zorg/begeleid wonen ${a.kwetsbaar.zorg}, statushouders ${a.kwetsbaar.statushouders}, uitstroom MO/BW ${a.kwetsbaar.uitstroom}. <span class="tag f">fictief</span></p>
+   <p>Overlastmeldingen 12 mnd: ${a.overlast}. Woonfraude: ${a.fraude_meldingen} meldingen, ${a.fraude_dossiers} lopende dossiers. Gem. leeftijd hoofdbewoner ${a.leeftijd}. <span class="tag f">fictief</span></p></div>
+  <div class="card"><h4>Planmatig onderhoud <span class="tag f">fictief</span></h4>${a.onderhoud.length?a.onderhoud.map(o=>`<p><b>${o.jaar}</b> ${esc(o.soort)} <span class="sub">raming ${eur(o.raming)}</span></p>`).join(''):'<p class="sub">Geen projecten gepland tot 2031.</p>'}<p class="sub">${a.n} woningen, ${esc(a.soort.toLowerCase())}, bouwjaar ${a.bouwjaar??'onbekend'}, meest voorkomend energielabel ${esc(a.label??'onbekend')}.</p></div></div>`:'';
+}
+
+// ---- weging ----
+function renderWeights(){
+ $('#cutO').value=CUT.O;$('#cutR').value=CUT.R;
+ $('#wgrid').innerHTML=['Intern','Extern','Beleving'].map(g=>`<div><h3 style="font-size:16px;margin:8px 0 2px">${g==='Beleving'?'Woonbeleving':g}</h3>`+IND.filter(i=>i.g===g).map(i=>`<div class="w"><span>${esc(i.l)}${srcTag(i,null)}</span><input type="range" min="0" max="5" step="1" value="${W[i.k]}" data-w="${i.k}" aria-label="Gewicht ${esc(i.l)}"><div class="th">gewicht <b data-wv="${i.k}">${W[i.k]}</b> · groen bij <input type="number" step="any" value="${T[i.k].G}" data-g="${i.k}" aria-label="Groen-drempel"> rood bij <input type="number" step="any" value="${T[i.k].R}" data-r="${i.k}" aria-label="Rood-drempel"></div></div>`).join('')+'</div>').join('');
+ $('#wgrid').querySelectorAll('[data-w]').forEach(x=>x.oninput=()=>{W[x.dataset.w]=+x.value;$(`[data-wv="${x.dataset.w}"]`).textContent=x.value;update()});
+ $('#wgrid').querySelectorAll('[data-g]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.g].G=+x.value;update()});
+ $('#wgrid').querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.r].R=+x.value;update()});
+}
+$('#cutO').onchange=e=>{CUT.O=+e.target.value;update()};$('#cutR').onchange=e=>{CUT.R=+e.target.value;update()};
+$('#reset').onclick=()=>{DEF();renderWeights();update()};
+function update(){save();compute();render()}
+
+// ---- bronnen ----
+const SRC=[
+ ['Buurt- en wijkgrenzen, kerncijfers','CBS Wijk- en buurtkaart 2024 via PDOK WFS (inkomen en sociaal minimum uit editie 2023)','Open data, echt','service.pdok.nl/cbs/wijkenbuurten/2024/wfs/v1_0'],
+ ['Misdrijven per buurt','Politie, geregistreerde misdrijven per wijk en buurt (CBS-tabel 47018NED), 2024 en 2025','Open data, echt','dataderden.cbs.nl/ODataApi/odata/47018NED'],
+ ['Leefbaarometer','Leefbaarometer 3.0, meting 2024 (en 2020) per buurt, totaal en 5 dimensies','Open data, echt (CC0)','leefbaarometer.nl/page/Opendata'],
+ ['Uitkeringen','CBS kerncijfers: bijstand, WW en AO per buurt','Open data, echt','zie CBS kerncijfers'],
+ ['Woonbeleving','Woonbelevingsonderzoek 2025, WoonInvest, wijkniveau Leidschendam-Voorburg; overige gemeenten fictief','Intern, echt (geaggregeerd)','eigen onderzoek'],
+ ['Eenheden, bouwjaar, label, huurachterstand','Export eenheden met ALG en CBS-buurtcode; vervallen saldo geaggregeerd per complex','Intern, echt (geaggregeerd)','eigen systeem'],
+ ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, onderhoud, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
+ ['112-meldingen','Geen officiële open API per buurt; P2000-feeds zijn onofficieel. Alternatief: politie-incidentcijfers via gemeente','Fictief','p2000 / politie.nl'],
+ ['Straatvuil','Meldingen openbare ruimte (MOR) per gemeente, bijvoorbeeld via Fixi of de open data van Den Haag','Fictief','data.overheid.nl'],
+ ['Veerkracht','Aedes datacentrum veerkrachtkaarten, alleen voor leden met inlog','Fictief','aedesdatacentrum.nl'],
+ ['Opkomst verkiezingen','Kiesraad: uitslagen per stembureau (open data), koppelen via stembureau-locaties','Fictief','data.overheid.nl / kiesraad.nl'],
+];
+$('#srcTable').innerHTML='<thead><tr><th>Onderwerp</th><th>Bron</th><th>Status</th><th>Vindplaats</th></tr></thead><tbody>'+SRC.map(r=>`<tr style="cursor:default"><td>${esc(r[0])}</td><td style="white-space:normal;min-width:260px">${esc(r[1])}</td><td><span class="tag ${r[2].startsWith('Fictief')?'f':r[2].startsWith('Open')?'o':''}">${esc(r[2])}</span></td><td>${esc(r[3])}</td></tr>`).join('')+'</tbody>';
+
+function render(refit){renderSide();renderComplex();if(map){paint();if(refit)fit()}}
+
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function unlock(user,pw){
+ const E=await fetch('data/dashboard-data.enc.json').then(r=>{if(!r.ok)throw new Error('bestand '+r.status);return r.json()});
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(user.trim().toLowerCase()+':'+pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.salt),iterations:E.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+ let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},key,b64(E.ct))}catch(e){const err=new Error('auth');err.auth=true;throw err}
+ try{sessionStorage.setItem('lbm-k',JSON.stringify({u:user,p:pw}))}catch(e){}
+ return JSON.parse(new TextDecoder().decode(plain));
+}
+function start(d){
+ $('#login').hidden=true;
+ D=d;for(const b of d.buurten)BU[b.code]=Object.assign(b,{algs:[]});ALG=d.algs;for(const a of ALG)BU[a.buurt]?.algs.push(a);
+ compute();$('#loading').hidden=true;['#app','#cplx','#weging','#methode','#bronnen'].forEach(s=>$(s).hidden=false);
+ syncFilters();renderWeights();
+ try{initMap()}catch(e){$('#map').textContent='Kaart kon niet laden: '+e.message}
+ render();
+}
+$('#lform').addEventListener('submit',async ev=>{ev.preventDefault();$('#lerr').textContent='';$('#lbtn').disabled=true;$('#lbtn').textContent='Bezig…';
+ try{start(await unlock($('#luser').value,$('#lpw').value))}
+ catch(e){$('#lerr').textContent=e.auth?'Gebruikersnaam of wachtwoord klopt niet.':'Kon de gegevens niet laden ('+e.message+'). Open de pagina via internet, niet als los bestand.'}
+ finally{$('#lbtn').disabled=false;$('#lbtn').textContent='Inloggen'}});
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('lbm-k')}catch(e){}location.reload()};
+(async()=>{try{const k=JSON.parse(sessionStorage.getItem('lbm-k')||'null');if(k)start(await unlock(k.u,k.p))}catch(e){}})();
+}
+</script>
