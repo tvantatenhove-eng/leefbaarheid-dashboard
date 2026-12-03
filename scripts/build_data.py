@@ -268,10 +268,27 @@ for a in algs:
         'achterstand': tr('Q', walk(a['achterstand']['pct'] or 0, n, max(1.5, (a['achterstand']['pct'] or 0) * .18), d0, 0, 100)),
         'mutatie': tr('Q', walk(a['mutatie'], n, max(.8, a['mutatie'] * .12), d0 * .6, .5, 40)),
         'overlast': tr('Q', walk(ov, n, max(.8, ov * .2), d0, 0, None)),
-        'fraude': tr('Q', walk(a['fraude_dossiers'] / a['n'] * 100, n, .25, d0 * .5, 0, None, 2)),
+        'fraude': tr('Q', walk(a['fraude_meldingen'] / a['n'] * 100, n, .4, d0 * .5, 0, None, 2)),
         'kwetsbaar': tr('Q', walk(a['kwetsbaar']['pct'], n, 4, d0, 0, 100, 0)),
         'schouw': tr('Q', walk((({'G': 0, 'O': 50, 'R': 100}[a['schouw']['Schoon']['kleur']] + {'G': 0, 'O': 50, 'R': 100}[a['schouw']['Heel']['kleur']] + {'G': 0, 'O': 50, 'R': 100}[a['schouw']['Veilig']['kleur']]) / 3), n, 12, d0, 0, 100, 0)),
     }
+
+# ontruimingen en ontruimingsvonnissen per jaar (fictief), eigen generator zodat de rest niet verandert
+erng = np.random.default_rng(31)
+JAREN = PERIODS['Y']
+for a in algs:
+    s = buurten[a['buurt']]['stress']; pct = a['achterstand']['pct'] or 0
+    rate = max(.05, .2 + .03 * pct + .12 * s)            # vonnissen per 100 woningen per jaar
+    drift = erng.normal(.03 * s, .05)
+    von, ont = [], []
+    for j, jr in enumerate(JAREN):
+        f = max(.2, 1 + drift * (j - len(JAREN) + 1)) * {'2020': .55, '2021': .7}.get(jr, 1)  # coronajaren: minder
+        v = int(erng.poisson(a['n'] * rate / 100 * f))
+        o = int(erng.binomial(v, float(np.clip(.3 + .05 * s, .15, .5)))) if v else 0
+        von.append(v); ont.append(o)
+    a['vonnissen'] = von; a['ontruimingen'] = ont
+    a['trend']['vonnis'] = tr('Y', [round(x / a['n'] * 100, 3) for x in von])
+    a['trend']['ontruim'] = tr('Y', [round(x / a['n'] * 100, 3) for x in ont])
 
 for code, B in buurten.items():
     e = B['ext']; s = B['stress']; inw = B['cbs']['aantalInwoners'] or 0
