@@ -213,7 +213,7 @@ const eur=v=>v==null?'–':'€ '+Math.round(v).toLocaleString('nl-NL');
 
 // indicatoren: groep, bron-type (i=intern echt, f=fictief, o=open data), groen- en rood-drempel
 const IND=[
- {k:'achterstand',g:'Intern',l:'Huishoudens met huurachterstand',u:'%',src:'i',G:8,R:16,w:3},
+ {k:'achterstand',g:'Intern',l:'Huishoudens met huurachterstand',u:'%',src:'f',G:8,R:16,w:3},
  {k:'mutatie',g:'Intern',l:'Mutatiegraad',u:'%',src:'f',G:6,R:11,w:2},
  {k:'overlast',g:'Intern',l:'Overlastmeldingen per 100 woningen',u:'',src:'f',G:3,R:8,w:3},
  {k:'fraude',g:'Intern',l:'Woonfraudedossiers per 100 woningen',u:'',src:'f',G:.5,R:2,w:1},
@@ -450,7 +450,7 @@ function renderSide(){
  let h=`<div class="score"><div class="big" style="color:var(${colorVar(c)})">${A.score==null?'–':Math.round(A.score)}</div><div class="sel"><span class="pill ${c}">${NAAM[c]}</span><h3 style="margin-top:6px">${esc(title)}</h3><div class="sub">${sub}</div></div></div>`;
  if(A.score!=null){const dr=IND.map(i=>({i,r:risk(i.k,A.vals[i.k])})).filter(x=>x.r!=null&&W[x.i.k]&&x.r>=50).sort((a,b)=>b.r*W[b.i.k]-a.r*W[a.i.k]).slice(0,3);
   h+=`<div class="uitleg"><b>Wat betekent ${Math.round(A.score)}?</b> Dit is de risicoscore van 0 tot 100: hoe hoger, hoe meer aandacht het gebied vraagt. Onder ${CUT.O} is groen, van ${CUT.O} tot ${CUT.R} oranje, vanaf ${CUT.R} rood. De score is het gewogen gemiddelde van alle indicatoren hieronder; elke indicator telt mee van 0 (op of onder de groengrens) tot 100 (op of boven de roodgrens).${dr.length?` Drijft de score nu vooral omhoog: ${dr.map(x=>esc(x.i.l.replace(/ \(.*\)$/,''))).join(', ')}.`:''} Klik op een indicator voor de ontwikkeling door de tijd.</div>`}
- if(A.int){const I=A.int;h+=`<div class="kpis"><div><b>${fmt(I.n,0)}</b><span>woningen</span></div><div><b>${I.complexen}</b><span>complexen</span></div><div><b>${fmt(A.inw,0)}</b><span>inwoners (CBS)</span></div><div><b>${eur(I.bedrag)}</b><span>vervallen saldo</span></div><div><b>${I.bouwjaar}</b><span>gem. bouwjaar</span></div><div><b>${I.leeftijd}</b><span>gem. leeftijd hoofdbewoner <span class="tag f">fictief</span></span></div></div>`;
+ if(A.int){const I=A.int;h+=`<div class="kpis"><div><b>${fmt(I.n,0)}</b><span>woningen</span></div><div><b>${I.complexen}</b><span>complexen</span></div><div><b>${fmt(A.inw,0)}</b><span>inwoners (CBS)</span></div><div><b>${eur(I.bedrag)}</b><span>vervallen saldo <span class="tag f">fictief</span></span></div><div><b>${I.bouwjaar}</b><span>gem. bouwjaar</span></div><div><b>${I.leeftijd}</b><span>gem. leeftijd hoofdbewoner <span class="tag f">fictief</span></span></div></div>`;
   h+=donut(A.algs);
   for(const g of GROUPS){
    h+=`<div class="grp"><span>${GNAME[g]}</span><span>waarde · risico</span></div>`;
@@ -476,7 +476,7 @@ function renderComplex(){
  $('#cDetail').innerHTML=a?`<div class="detail">
   <div class="card"><h4>Schouwrapport wijkbeheer <span class="tag f">fictief</span></h4><p class="sub">Schouw ${a.schouw_datum.split('-').reverse().join('-')}</p>${['Schoon','Heel','Veilig'].map(d=>`<p><span class="pill ${a.schouw[d].kleur}">${d}</span> ${esc(a.schouw[d].opmerking)}</p>`).join('')}</div>
   <div class="card"><h4>Bewoners en verhuur</h4>
-   <p>Huurachterstand: <b>${a.achterstand.n}</b> huishoudens (${fmt(a.achterstand.pct)}%)${a.achterstand.bedrag!=null?', samen '+eur(a.achterstand.bedrag):''}. Betalingsregeling: ${a.achterstand.regeling}.${a.achterstand.deurwaarder!=null?' Bij deurwaarder: '+a.achterstand.deurwaarder+'.':''} <span class="tag">intern</span></p>
+   <p>Huurachterstand: <b>${a.achterstand.n}</b> huishoudens (${fmt(a.achterstand.pct)}%)${a.achterstand.bedrag!=null?', samen '+eur(a.achterstand.bedrag):''}. Betalingsregeling: ${a.achterstand.regeling}.${a.achterstand.deurwaarder!=null?' Bij deurwaarder: '+a.achterstand.deurwaarder+'.':''} <span class="tag f">fictief</span></p>
    <p>Mutatiegraad ${fmt(a.mutatie)}%, opzeggingsgraad ${fmt(a.opzegging)}%, ${a.mutaties2j} verhuringen in 2 jaar. <span class="tag f">fictief</span></p>
    <p>Kwetsbare plaatsingen: <b>${a.kwetsbaar.totaal}</b> (${fmt(a.kwetsbaar.pct,0)}% van verhuringen): zorg/begeleid wonen ${a.kwetsbaar.zorg}, statushouders ${a.kwetsbaar.statushouders}, uitstroom MO/BW ${a.kwetsbaar.uitstroom}. <span class="tag f">fictief</span></p>
    <p>Overlastmeldingen 12 mnd: ${a.overlast}. Woonfraude: ${a.fraude_meldingen} meldingen, ${a.fraude_dossiers} lopende dossiers. Gem. leeftijd hoofdbewoner ${a.leeftijd}. <span class="tag f">fictief</span></p></div>
@@ -503,7 +503,8 @@ const SRC=[
  ['Leefbaarometer','Leefbaarometer 3.0, meting 2024 (en 2020) per buurt, totaal en 5 dimensies','Open data, echt (CC0)','leefbaarometer.nl/page/Opendata'],
  ['Uitkeringen','CBS kerncijfers: bijstand, WW en AO per buurt','Open data, echt','zie CBS kerncijfers'],
  ['Woonbeleving','Woonbelevingsonderzoek 2025, WoonInvest, wijkniveau Leidschendam-Voorburg; overige gemeenten fictief','Intern, echt (geaggregeerd)','eigen onderzoek'],
- ['Eenheden, bouwjaar, label, huurachterstand','Export eenheden met ALG en CBS-buurtcode; vervallen saldo geaggregeerd per complex','Intern, echt (geaggregeerd)','eigen systeem'],
+ ['Eenheden, bouwjaar, label','Export eenheden met ALG en CBS-buurtcode','Intern, echt (geaggregeerd)','eigen systeem'],
+ ['Huurachterstand','Aantallen, percentages en bedragen zijn in deze testversie fictief','Fictief','test'],
  ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, onderhoud, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
  ['Politie, soorten misdrijven','Per buurt uitgesplitst: mishandeling, bedreiging, straatroof, inbraak, fietsdiefstal, drugs, openbare orde (47018NED, 2024-2025)','Open data, echt','dataderden.cbs.nl/ODataApi/odata/47018NED'],
  ['Huiselijk geweld','Veilig Thuis: meldingen, adviezen en casussen per gemeente (CBS 84847NED, 2025). Per buurt is dit niet openbaar.','Open data, echt (gemeente)','opendata.cbs.nl 84847NED'],
