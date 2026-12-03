@@ -119,6 +119,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{backgr
 .leaflet-bar a:last-child{border-bottom:0}
 .leaflet-control-attribution{background:color-mix(in srgb,var(--bg) 85%,transparent);padding:0 6px;font-size:11px;color:var(--mut)}
 .leaflet-control-attribution a{color:inherit}
+.jt{border-collapse:collapse;font-size:12px;margin:8px 0 2px;width:100%}.jt th,.jt td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}.jt .num{text-align:right}
 .leaflet-tooltip{position:absolute;padding:6px 9px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:13px}
 .leaflet-tooltip:before{display:none}
 .leaflet-interactive:focus{outline:none}
@@ -215,8 +216,10 @@ const eur=v=>v==null?'–':'€ '+Math.round(v).toLocaleString('nl-NL');
 const IND=[
  {k:'achterstand',g:'Intern',l:'Huishoudens met huurachterstand',u:'%',src:'f',G:8,R:16,w:3},
  {k:'mutatie',g:'Intern',l:'Mutatiegraad',u:'%',src:'f',G:6,R:11,w:2},
- {k:'overlast',g:'Intern',l:'Overlastmeldingen per 100 woningen',u:'',src:'f',G:3,R:8,w:3},
- {k:'fraude',g:'Intern',l:'Woonfraudedossiers per 100 woningen',u:'',src:'f',G:.5,R:2,w:1},
+ {k:'overlast',g:'Intern',l:'Overlastmeldingen (aantal, 12 maanden)',u:'',src:'f',G:3,R:8,w:3,abs:'overlastTot'},
+ {k:'fraude',g:'Intern',l:'Woonfraudemeldingen (aantal, 12 maanden)',u:'',src:'f',G:1,R:2.5,w:1,abs:'fraudeM'},
+ {k:'vonnis',g:'Intern',l:'Ontruimingsvonnissen (aantal, 2025)',u:'',src:'f',G:.3,R:.8,w:1,abs:'vonnisTot'},
+ {k:'ontruim',g:'Intern',l:'Ontruimingen (aantal, 2025)',u:'',src:'f',G:.1,R:.3,w:1,abs:'ontruimTot'},
  {k:'kwetsbaar',g:'Intern',l:'Kwetsbare plaatsingen (aandeel verhuringen 2 jaar)',u:'%',src:'f',G:20,R:40,w:2},
  {k:'schouw',g:'Intern',l:'Schouw Schoon-Heel-Veilig',u:'',src:'f',G:20,R:60,w:3},
  {k:'misdrijven',g:'Veiligheid',l:'Geregistreerde misdrijven per 1.000 inwoners (2025)',u:'',src:'o',G:35,R:75,w:2},
@@ -246,7 +249,8 @@ const IND=[
 ];
 const GROUPS=['Intern','Veiligheid','Sociaal','Leefomgeving','Beleving'];
 const GNAME={Intern:'Interne indicatoren',Veiligheid:'Veiligheid',Sociaal:'Sociaal en economisch',Leefomgeving:'Leefomgeving en milieu',Beleving:'Woonbeleving'};
-const CINT=['achterstand','mutatie','overlast','fraude','kwetsbaar','schouw'];
+const CINT=['achterstand','mutatie','overlast','fraude','vonnis','ontruim','kwetsbaar','schouw'];
+const LAST=x=>x?x[x.length-1]:0;
 let W={},T={},CUT={O:35,R:60};
 const DEF=()=>{W={};T={};IND.forEach(i=>{W[i.k]=i.w;T[i.k]={G:i.G,R:i.R}});CUT={O:35,R:60}};
 DEF();
@@ -269,7 +273,8 @@ function aggInt(list){
   achterstand:sum(c=>(c.achterstand.pct||0)*c.n)/n,
   mutatie:sum(c=>c.mutatie*c.n)/n,
   overlast:sum(c=>c.overlast)/n*100,
-  fraude:sum(c=>c.fraude_dossiers)/n*100,
+  fraude:sum(c=>c.fraude_meldingen)/n*100,fraudeD:sum(c=>c.fraude_dossiers),
+  vonnis:sum(c=>LAST(c.vonnissen))/n*100,vonnisTot:sum(c=>LAST(c.vonnissen)),ontruim:sum(c=>LAST(c.ontruimingen))/n*100,ontruimTot:sum(c=>LAST(c.ontruimingen)),
   kwetsbaar:mut2?sum(c=>c.kwetsbaar.totaal)/mut2*100:0,
   schouw:sum(c=>(SV[c.schouw.Schoon.kleur]+SV[c.schouw.Heel.kleur]+SV[c.schouw.Veilig.kleur])/3*c.n)/n,
   bedrag:sum(c=>c.achterstand.bedrag||0),nAch:sum(c=>c.achterstand.n),
@@ -284,7 +289,7 @@ function compute(){
   b.vals=Object.assign({},extVals(b),b.int?Object.fromEntries(CINT.map(k=>[k,b.int[k]])):{});
   b.score=b.int?scoreOf(b.vals,IND.map(i=>i.k)):null;
  }
- for(const a of ALG){a.vals={achterstand:a.achterstand.pct,mutatie:a.mutatie,overlast:a.overlast/a.n*100,fraude:a.fraude_dossiers/a.n*100,kwetsbaar:a.kwetsbaar.pct,schouw:(SV[a.schouw.Schoon.kleur]+SV[a.schouw.Heel.kleur]+SV[a.schouw.Veilig.kleur])/3};a.score=scoreOf(a.vals,CINT)}
+ for(const a of ALG){a.vals={achterstand:a.achterstand.pct,mutatie:a.mutatie,overlast:a.overlast/a.n*100,fraude:a.fraude_meldingen/a.n*100,vonnis:LAST(a.vonnissen)/a.n*100,ontruim:LAST(a.ontruimingen)/a.n*100,kwetsbaar:a.kwetsbaar.pct,schouw:(SV[a.schouw.Schoon.kleur]+SV[a.schouw.Heel.kleur]+SV[a.schouw.Veilig.kleur])/3};a.score=scoreOf(a.vals,CINT)}
 }
 function areaOf(list){ // samengestelde selectie (wijk/gemeente/alles)
  const bs=list.filter(b=>b.int);const n=bs.reduce((a,b)=>a+b.int.n,0);
@@ -333,7 +338,7 @@ function paint(){
   const sel=state.bu===b.code||(!state.bu&&state.wk&&b.wijk===state.wk);
   layers[b.code].setStyle({fillColor:C[c],fillOpacity:b.int?.62:.25,color:sel?resolved('--cob'):'#ffffff',weight:sel?2.5:1});
   const raw=state.ind==='_score'?null:b.vals[state.ind];const ii=IND.find(i=>i.k===state.ind);
-  layers[b.code].bindTooltip((state.lvl==='wk'?`<b>${esc(wkName(b.wijk))}</b><br>buurt ${esc(b.naam)}<br>`:`<b>${esc(b.naam)}</b><br>${esc(wkName(b.wijk))}<br>`)+(b.int?`${state.ind==='_score'?'Score '+fmt(s,0):esc(ii.l)+': '+fmt(raw,2)} · ${NAAM[c]}<br>${b.int.n} woningen in ${b.int.complexen} complexen`:'Geen WoonInvest-bezit'),{sticky:true});
+  layers[b.code].bindTooltip((state.lvl==='wk'?`<b>${esc(wkName(b.wijk))}</b><br>buurt ${esc(b.naam)}<br>`:`<b>${esc(b.naam)}</b><br>${esc(wkName(b.wijk))}<br>`)+(b.int?`${state.ind==='_score'?'Score '+fmt(s,0):esc(ii.l)+': '+(ii.abs&&b.int?fmt(b.int[ii.abs],0):fmt(raw,2))} · ${NAAM[c]}<br>${b.int.n} woningen in ${b.int.complexen} complexen`:'Geen WoonInvest-bezit'),{sticky:true});
   if(sel)layers[b.code].bringToFront();
  }
 }
@@ -408,13 +413,14 @@ function aggTrend(items,k,cur){ // items: [[trendObj, gewicht]]
 }
 function trendFor(k,single,A){
  const cur=A.vals[k];
- if(CINT.includes(k))return aggTrend(A.algs.map(a=>[a.trend?.[k],a.n]),k,cur);
+ if(CINT.includes(k)){const i=IND.find(x=>x.k===k);const t=aggTrend(A.algs.map(a=>[a.trend?.[k],a.n]),k,cur);if(!t||!i.abs)return t;
+  const f=A.int.n/100,c=A.int[i.abs];const v=t.v.map(x=>x==null?null:Math.max(0,x*f));const off=c-v[v.length-1];return {p:t.p,r:t.r,abs:true,v:v.map(x=>x==null?null:Math.max(0,Math.round(x+off)))};}
  const bs=single?[single]:selList().filter(b=>b.int);
  return aggTrend(bs.map(b=>[b.trend?.[k],single?1:b.int.n]),k,cur);
 }
 function trendDir(t,i){
  const v=t.v.filter(x=>x!=null);if(v.length<2)return null;
- const d=v[v.length-1]-v[0],span=Math.abs(T[i.k].R-T[i.k].G)||1;
+ const d=v[v.length-1]-v[0],span=t.abs?Math.max(Math.abs(v[0]),5)*1.25:(Math.abs(T[i.k].R-T[i.k].G)||1);
  if(Math.abs(d)<span*.08)return {a:'→',w:'stabiel',d};
  const worse=(d>0)===(T[i.k].R>T[i.k].G);
  return {a:d>0?'↑':'↓',w:(d>0?'stijgend':'dalend')+(worse?', slechter':', beter'),d};
@@ -426,7 +432,7 @@ function trendChart(t,i,dec){
  const X=j=>l+(n===1?0:j*(Wd-l-r)/(n-1)),Y=v=>tp+(hi-v)/(hi-lo)*(Hd-tp-bt);
  const d=dec??(i.k==='lbm'||i.k==='ses'?2:1);
  let g='';
- for(const [nm,val] of [['groengrens',T[i.k].G],['roodgrens',T[i.k].R]]){if(val>lo&&val<hi)g+=`<line x1="${l}" x2="${Wd-r}" y1="${Y(val)}" y2="${Y(val)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${Wd-r}" y="${Y(val)-3}" text-anchor="end" font-size="10" fill="var(--mut)">${nm}</text>`}
+ for(const [nm,val] of t.abs?[]:[['groengrens',T[i.k].G],['roodgrens',T[i.k].R]]){if(val>lo&&val<hi)g+=`<line x1="${l}" x2="${Wd-r}" y1="${Y(val)}" y2="${Y(val)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${Wd-r}" y="${Y(val)-3}" text-anchor="end" font-size="10" fill="var(--mut)">${nm}</text>`}
  g+=`<line x1="${l}" x2="${Wd-r}" y1="${Hd-bt}" y2="${Hd-bt}" stroke="var(--line)"/>`;
  g+=`<text x="${l-6}" y="${Y(Math.max(...vals))+4}" text-anchor="end" font-size="10.5" fill="var(--mut)">${fmt(Math.max(...vals),d)}</text>`;
  if(Math.max(...vals)!==Math.min(...vals))g+=`<text x="${l-6}" y="${Y(Math.min(...vals))+4}" text-anchor="end" font-size="10.5" fill="var(--mut)">${fmt(Math.min(...vals),d)}</text>`;
@@ -456,7 +462,7 @@ function renderSide(){
    h+=`<div class="grp"><span>${GNAME[g]}</span><span>waarde · risico</span></div>`;
    for(const i of IND.filter(x=>x.g===g)){const v=A.vals[i.k];const r=risk(i.k,v);const cc=r==null?'N':r<33.4?'G':r<66.7?'O':'R';
     const tdt=trendFor(i.k,single,A),dir=tdt?trendDir(tdt,i):null,op=state.open===i.k&&tdt;
-    h+=`<div class="ind${op?' open':''}"${tdt?` data-tk="${i.k}" role="button" tabindex="0" aria-expanded="${op?'true':'false'}"`:''} title="Groen bij ${T[i.k].G}, rood bij ${T[i.k].R}${tdt?'. Klik voor de trend.':''}"><span>${esc(i.l)}${dir?` <span class="tr" title="${esc(dir.w)}">${dir.a} trend</span>`:''}${srcTag(i,single)}${W[i.k]?'':' <span class="tag">telt niet mee</span>'}</span><span class="v">${fmt(v,i.k==='lbm'||i.k==='ses'?2:i.k==='hg'||i.k==='wmo'?0:1)}${i.u}</span><span class="bar"><i style="width:${r==null?0:Math.max(4,r)}%;background:var(${colorVar(cc)})"></i></span></div>`+(op?trendChart(tdt,i,i.k==='lbm'||i.k==='ses'?2:i.k==='hg'||i.k==='wmo'?0:1):'')}
+    h+=`<div class="ind${op?' open':''}"${tdt?` data-tk="${i.k}" role="button" tabindex="0" aria-expanded="${op?'true':'false'}"`:''} title="Groen bij ${T[i.k].G}, rood bij ${T[i.k].R}${i.abs?' per 100 woningen ('+fmt(v,1)+' per 100 woningen hier)':''}${tdt?'. Klik voor de trend.':''}"><span>${esc(i.l)}${dir?` <span class="tr" title="${esc(dir.w)}">${dir.a} trend</span>`:''}${srcTag(i,single)}${W[i.k]?'':' <span class="tag">telt niet mee</span>'}</span><span class="v">${i.abs&&A.int?fmt(A.int[i.abs],0):fmt(v,i.k==='lbm'||i.k==='ses'?2:i.k==='hg'||i.k==='wmo'?0:1)}${i.u}</span><span class="bar"><i style="width:${r==null?0:Math.max(4,r)}%;background:var(${colorVar(cc)})"></i></span></div>`+(op?trendChart(tdt,i,i.abs?0:i.k==='lbm'||i.k==='ses'?2:i.k==='hg'||i.k==='wmo'?0:1):'')}
   }
   if(single){const e=single.ext;h+=`<div class="grp"><span>Achtergrond (CBS 2024, politie 2025)</span></div><div class="ind"><span>65-plussers</span><span class="v">${fmt(single.cbs.percentagePersonen65JaarEnOuder,0)}%</span><span></span></div><div class="ind"><span>Eenpersoonshuishoudens</span><span class="v">${fmt(single.cbs.percentageEenpersoonshuishoudens,0)}%</span><span></span></div><div class="ind"><span>Corporatiewoningen</span><span class="v">${fmt(single.cbs.percHuurwoningenInBezitWoningcorporaties,0)}%</span><span></span></div><div class="ind"><span>Gem. WOZ-waarde</span><span class="v">${single.cbs.gemiddeldeWoningwaarde?'€ '+fmt(single.cbs.gemiddeldeWoningwaarde,0)+'k':'–'}</span><span></span></div>`+(e.misdrijven?`<div class="ind"><span>Misdrijven 2024 → 2025</span><span class="v">${e.misdrijven.tot2024} → ${e.misdrijven.tot2025}</span><span></span></div><div class="ind"><span>Woninginbraken 2025</span><span class="v">${e.misdrijven.woninginbraak}</span><span></span></div>`:'')+(e.lbm?`<div class="ind"><span>Leefbaarometer: overlast en onveiligheid</span><span class="v">${fmt(e.lbm.onv,3)}</span><span></span></div><div class="ind"><span>Leefbaarometer: sociale samenhang</span><span class="v">${fmt(e.lbm.soc,3)}</span><span></span></div>`:'')+bgExtra(single)+(single.wb&&!single.wb.fictief?`<p class="sub" style="padding:4px 14px 12px;margin:0">Woonbeleving komt uit het onderzoek 2025 voor wijk ${esc(single.wb.wijk)}: veiligheid ’s avonds ${fmt(single.wb.veilig_avond)}, netheid ${fmt(single.wb.netheid)}, thuis voelen ${fmt(single.wb.thuis)}.</p>`:'<div style="height:10px"></div>')}
  {const gmN=single?single.gemeente:state.gm||(state.wk?BU[Object.keys(BU).find(c=>BU[c].wijk===state.wk)].gemeente:'');if(gmN)h+=gmBlock(gmN)}
@@ -479,15 +485,16 @@ function renderComplex(){
    <p>Huurachterstand: <b>${a.achterstand.n}</b> huishoudens (${fmt(a.achterstand.pct)}%)${a.achterstand.bedrag!=null?', samen '+eur(a.achterstand.bedrag):''}. Betalingsregeling: ${a.achterstand.regeling}.${a.achterstand.deurwaarder!=null?' Bij deurwaarder: '+a.achterstand.deurwaarder+'.':''} <span class="tag f">fictief</span></p>
    <p>Mutatiegraad ${fmt(a.mutatie)}%, opzeggingsgraad ${fmt(a.opzegging)}%, ${a.mutaties2j} verhuringen in 2 jaar. <span class="tag f">fictief</span></p>
    <p>Kwetsbare plaatsingen: <b>${a.kwetsbaar.totaal}</b> (${fmt(a.kwetsbaar.pct,0)}% van verhuringen): zorg/begeleid wonen ${a.kwetsbaar.zorg}, statushouders ${a.kwetsbaar.statushouders}, uitstroom MO/BW ${a.kwetsbaar.uitstroom}. <span class="tag f">fictief</span></p>
-   <p>Overlastmeldingen 12 mnd: ${a.overlast}. Woonfraude: ${a.fraude_meldingen} meldingen, ${a.fraude_dossiers} lopende dossiers. Gem. leeftijd hoofdbewoner ${a.leeftijd}. <span class="tag f">fictief</span></p></div>
-  ${a.trend?`<div class="card" style="grid-column:1/-1"><h4>Ontwikkeling complex <span class="tag f">fictief</span></h4><div class="ctrend">${['achterstand','mutatie','overlast','kwetsbaar'].map(k=>{const i=IND.find(x=>x.k===k);return a.trend[k]?`<div><h5>${esc(i.l)}</h5>${trendChart(a.trend[k],i)}</div>`:''}).join('')}</div></div>`:''}
+   <p>Overlastmeldingen 12 mnd: ${a.overlast}. Woonfraude: ${a.fraude_meldingen} meldingen, ${a.fraude_dossiers} lopende dossiers. Gem. leeftijd hoofdbewoner ${a.leeftijd}. <span class="tag f">fictief</span></p>
+   ${a.vonnissen?`<table class="jt"><thead><tr><th>Jaar</th>${PER('Y').map(j=>`<th class="num">${j}</th>`).join('')}</tr></thead><tbody><tr><td>Ontruimingsvonnissen</td>${a.vonnissen.map(x=>`<td class="num">${x}</td>`).join('')}</tr><tr><td>Ontruimingen</td>${a.ontruimingen.map(x=>`<td class="num">${x}</td>`).join('')}</tr></tbody></table><p class="sub">Ontruimingen en vonnissen per jaar <span class="tag f">fictief</span></p>`:''}</div>
+  ${a.trend?`<div class="card" style="grid-column:1/-1"><h4>Ontwikkeling complex <span class="tag f">fictief</span></h4><div class="ctrend">${['achterstand','mutatie','overlast','kwetsbaar','vonnis','ontruim'].map(k=>{const i=IND.find(x=>x.k===k);return a.trend[k]?`<div><h5>${esc(i.l)}</h5>${trendChart(i.abs?{p:a.trend[k].p,r:a.trend[k].r,abs:true,v:a.trend[k].v.map(x=>Math.round(x*a.n/100))}:a.trend[k],i,i.abs?0:undefined)}</div>`:''}).join('')}</div></div>`:''}
   <div class="card"><h4>Planmatig onderhoud <span class="tag f">fictief</span></h4>${a.onderhoud.length?a.onderhoud.map(o=>`<p><b>${o.jaar}</b> ${esc(o.soort)} <span class="sub">raming ${eur(o.raming)}</span></p>`).join(''):'<p class="sub">Geen projecten gepland tot 2031.</p>'}<p class="sub">${a.n} woningen, ${esc(a.soort.toLowerCase())}, bouwjaar ${a.bouwjaar??'onbekend'}, meest voorkomend energielabel ${esc(a.label??'onbekend')}.</p></div></div>`:'';
 }
 
 // ---- weging ----
 function renderWeights(){
  $('#cutO').value=CUT.O;$('#cutR').value=CUT.R;
- $('#wgrid').innerHTML=GROUPS.map(g=>`<div><h3 style="font-size:16px;margin:8px 0 2px">${GNAME[g]}</h3>`+IND.filter(i=>i.g===g).map(i=>`<div class="w"><span>${esc(i.l)}${srcTag(i,null)}</span><input type="range" min="0" max="5" step="1" value="${W[i.k]}" data-w="${i.k}" aria-label="Gewicht ${esc(i.l)}"><div class="th">gewicht <b data-wv="${i.k}">${W[i.k]}</b> · groen bij <input type="number" step="any" value="${T[i.k].G}" data-g="${i.k}" aria-label="Groen-drempel"> rood bij <input type="number" step="any" value="${T[i.k].R}" data-r="${i.k}" aria-label="Rood-drempel"></div></div>`).join('')+'</div>').join('');
+ $('#wgrid').innerHTML=GROUPS.map(g=>`<div><h3 style="font-size:16px;margin:8px 0 2px">${GNAME[g]}</h3>`+IND.filter(i=>i.g===g).map(i=>`<div class="w"><span>${esc(i.l)}${i.abs?' <span class="sub">grenzen per 100 woningen</span>':''}${srcTag(i,null)}</span><input type="range" min="0" max="5" step="1" value="${W[i.k]}" data-w="${i.k}" aria-label="Gewicht ${esc(i.l)}"><div class="th">gewicht <b data-wv="${i.k}">${W[i.k]}</b> · groen bij <input type="number" step="any" value="${T[i.k].G}" data-g="${i.k}" aria-label="Groen-drempel"> rood bij <input type="number" step="any" value="${T[i.k].R}" data-r="${i.k}" aria-label="Rood-drempel"></div></div>`).join('')+'</div>').join('');
  $('#wgrid').querySelectorAll('[data-w]').forEach(x=>x.oninput=()=>{W[x.dataset.w]=+x.value;$(`[data-wv="${x.dataset.w}"]`).textContent=x.value;update()});
  $('#wgrid').querySelectorAll('[data-g]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.g].G=+x.value;update()});
  $('#wgrid').querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>{if(x.value!=='')T[x.dataset.r].R=+x.value;update()});
@@ -505,6 +512,7 @@ const SRC=[
  ['Woonbeleving','Woonbelevingsonderzoek 2025, WoonInvest, wijkniveau Leidschendam-Voorburg; overige gemeenten fictief','Intern, echt (geaggregeerd)','eigen onderzoek'],
  ['Eenheden, bouwjaar, label','Export eenheden met ALG en CBS-buurtcode','Intern, echt (geaggregeerd)','eigen systeem'],
  ['Huurachterstand','Aantallen, percentages en bedragen zijn in deze testversie fictief','Fictief','test'],
+ ['Ontruimingen en ontruimingsvonnissen','Aantallen per jaar (2020 t/m 2025) zijn in deze testversie fictief','Fictief','test'],
  ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, onderhoud, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
  ['Politie, soorten misdrijven','Per buurt uitgesplitst: mishandeling, bedreiging, straatroof, inbraak, fietsdiefstal, drugs, openbare orde (47018NED, 2024-2025)','Open data, echt','dataderden.cbs.nl/ODataApi/odata/47018NED'],
  ['Huiselijk geweld','Veilig Thuis: meldingen, adviezen en casussen per gemeente (CBS 84847NED, 2025). Per buurt is dit niet openbaar.','Open data, echt (gemeente)','opendata.cbs.nl 84847NED'],
