@@ -2,7 +2,7 @@
 
 Interactief dashboard voor consulenten leefbaarheid: per buurt, wijk en complex (ALG) een groen/oranje/rood-status op basis van interne en externe indicatoren. Gewichten en drempels zijn in het dashboard zelf in te stellen.
 
-**Let op:** dit is een test. Buurtgrenzen, CBS-cijfers, politiecijfers, Leefbaarometer, aantallen woningen, bouwjaar, en energielabel zijn echt. Huurachterstand, mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouwrapporten, onderhoud, leeftijd, 112, straatvuil, veerkracht en opkomst zijn **fictief** en in het dashboard zo gelabeld.
+**Let op:** dit is een test. Buurtgrenzen, CBS-cijfers, politiecijfers, Leefbaarometer, aantallen woningen, bouwjaar, en energielabel zijn echt. Huurachterstand, mutatie, overlast, woonfraude, ontruimingen, ontruimingsvonnissen, kwetsbare plaatsingen, schouwrapporten, onderhoud, leeftijd, 112, straatvuil, veerkracht en opkomst zijn **fictief** en in het dashboard zo gelabeld.
 
 ## Inloggen
 Het dashboard opent met een inlogscherm (gebruikersnaam + wachtwoord). De data staat alleen versleuteld in de repository (`data/dashboard-data.enc.json`, AES-256-GCM, sleutel afgeleid met PBKDF2 uit gebruikersnaam en wachtwoord). Zonder de juiste inlog is de data onleesbaar, ook als de repository of GitHub Pages openbaar is. De inloggegevens staan niet in de repository.
