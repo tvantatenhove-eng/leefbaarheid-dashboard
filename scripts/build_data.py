@@ -265,7 +265,7 @@ for a in algs:
     n = len(PERIODS['Q'])
     ov = a['overlast'] / a['n'] * 100
     a['trend'] = {
-        'achterstand': tr('Q', walk(a['achterstand']['pct'] or 0, n, max(1.5, (a['achterstand']['pct'] or 0) * .18), d0, 0, 100), [0] * (n - 1) + [1]),
+        'achterstand': tr('Q', walk(a['achterstand']['pct'] or 0, n, max(1.5, (a['achterstand']['pct'] or 0) * .18), d0, 0, 100)),
         'mutatie': tr('Q', walk(a['mutatie'], n, max(.8, a['mutatie'] * .12), d0 * .6, .5, 40)),
         'overlast': tr('Q', walk(ov, n, max(.8, ov * .2), d0, 0, None)),
         'fraude': tr('Q', walk(a['fraude_dossiers'] / a['n'] * 100, n, .25, d0 * .5, 0, None, 2)),
