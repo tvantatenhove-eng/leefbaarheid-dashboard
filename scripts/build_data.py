@@ -233,6 +233,90 @@ for alg, g in u.groupby('Cluster Code'):
         overlast=overlast, fraude_meldingen=fraude_m, fraude_dossiers=fraude_d, leeftijd=int(leeftijd),
         schouw=schouw, schouw_datum=schouw_datum, onderhoud=oh))
 
+# ---------- 5. trendreeksen (fictief, behalve gemarkeerde echte punten) ----------
+# Aparte random-generator zodat de bestaande fictieve waarden niet veranderen.
+trng = np.random.default_rng(7)
+PERIODS = {
+    'Q': ['2024-K4', '2025-K1', '2025-K2', '2025-K3', '2025-K4', '2026-K1', '2026-K2', '2026-K3'],
+    'Y': ['2020', '2021', '2022', '2023', '2024', '2025'],
+    'C': ['2019', '2020', '2021', '2022', '2023', '2024'],
+    'G': ['2016', '2020', '2022', '2024'],
+    'L': ['2020', '2022', '2024'],
+    'W': ['2021', '2023', '2025'],
+}
+def walk(cur, n, scale, drift, lo=0.0, hi=None, nd=1):
+    """Reeks die eindigt op de huidige waarde; terug in de tijd met trend (drift per stap) en ruis."""
+    if cur is None: return None
+    v = float(cur); out_ = [v]
+    for _ in range(n - 1):
+        v = v - drift * scale + trng.normal(0, scale * 0.35)
+        if lo is not None: v = max(lo, v)
+        if hi is not None: v = min(hi, v)
+        out_.append(v)
+    return [round(x, nd) for x in reversed(out_)]
+def tr(p, vals, real=None):
+    if vals is None: return None
+    r = real or [0] * len(vals)
+    return {'p': p, 'v': vals, 'r': r}
+
+for a in algs:
+    B = buurten[a['buurt']]; s = B['stress']
+    d0 = trng.normal(0.3 * s, 0.3)  # positieve drift = stijgend risico
+    n = len(PERIODS['Q'])
+    ov = a['overlast'] / a['n'] * 100
+    a['trend'] = {
+        'achterstand': tr('Q', walk(a['achterstand']['pct'] or 0, n, max(1.5, (a['achterstand']['pct'] or 0) * .18), d0, 0, 100), [0] * (n - 1) + [1]),
+        'mutatie': tr('Q', walk(a['mutatie'], n, max(.8, a['mutatie'] * .12), d0 * .6, .5, 40)),
+        'overlast': tr('Q', walk(ov, n, max(.8, ov * .2), d0, 0, None)),
+        'fraude': tr('Q', walk(a['fraude_dossiers'] / a['n'] * 100, n, .25, d0 * .5, 0, None, 2)),
+        'kwetsbaar': tr('Q', walk(a['kwetsbaar']['pct'], n, 4, d0, 0, 100, 0)),
+        'schouw': tr('Q', walk((({'G': 0, 'O': 50, 'R': 100}[a['schouw']['Schoon']['kleur']] + {'G': 0, 'O': 50, 'R': 100}[a['schouw']['Heel']['kleur']] + {'G': 0, 'O': 50, 'R': 100}[a['schouw']['Veilig']['kleur']]) / 3), n, 12, d0, 0, 100, 0)),
+    }
+
+for code, B in buurten.items():
+    e = B['ext']; s = B['stress']; inw = B['cbs']['aantalInwoners'] or 0
+    d0 = trng.normal(0.3 * s, 0.3)
+    T = {}
+    def yr(cur, scale, drift, p='Y', lo=0, hi=None, nd=1, real_last=True):
+        if cur is None: return None
+        n = len(PERIODS[p]); v = walk(cur, n, scale, drift, lo, hi, nd)
+        return tr(p, v, [0] * (n - 1) + [1 if real_last else 0])
+    # politie: 2024 en 2025 echt
+    if e.get('misdrijven_pk') is not None:
+        t = {'p': 'Y'}
+        t['v'] = walk(e['misdrijven_pk_2024'], 5, max(2, e['misdrijven_pk_2024'] * .06), d0) + [e['misdrijven_pk']]
+        t['r'] = [0, 0, 0, 0, 1, 1]; T['misdrijven'] = t
+    if e.get('geweld_persoon_pk') is not None:
+        v = walk(e['geweld_persoon_pk_2024'], 5, max(.4, e['geweld_persoon_pk_2024'] * .1), d0) + [e['geweld_persoon_pk']]
+        T['geweldp'] = tr('Y', v, [0, 0, 0, 0, 1, 1])
+    for k, key, sc in [('geweld', 'geweld_vernieling_pk', .1), ('inbraak', 'inbraak_pk', .15), ('drugs', 'drugs_orde_pk', .15),
+                       ('p112', 'p112_pk', .07), ('straatvuil', 'straatvuil_pk', .08)]:
+        if e.get(key) is not None:
+            T[k] = yr(e[key], max(.2, e[key] * sc), d0, 'Y', real_last=k not in ('p112', 'straatvuil'))
+    if e.get('veilig_thuis') is not None:
+        gm = GMCODE.get(B['gemeente']); vv = vt['d'][gm]
+        v = walk(vv['2024']['meldingen'], 6, 40, d0 * .5, 0, None, 0) + [vv['2025']['meldingen']]
+        T['hg'] = {'p': 'H', 'v': v, 'r': [0, 0, 0, 0, 0, 1, 1]}
+    if e.get('lbm'):
+        T['lbm'] = tr('L', [e['lbm']['afw2020'], round((e['lbm']['afw2020'] + e['lbm']['afw']) / 2 + trng.normal(0, .01), 3), e['lbm']['afw']], [1, 0, 1]) if e['lbm'].get('afw2020') is not None else None
+    if e.get('sociaal_minimum') is not None: T['socmin'] = yr(e['sociaal_minimum'], .6, d0, 'C')
+    if e.get('bijstand_pk') is not None: T['bijstand'] = yr(e['bijstand_pk'], max(1, e['bijstand_pk'] * .05), d0, 'C')
+    if e.get('ses'): T['ses'] = yr(e['ses']['totaal'], .03, -d0, 'C', None, None, 3)
+    c = e.get('cbs2023') or {}
+    if c.get('wmo_pk') is not None: T['wmo'] = yr(c['wmo_pk'], max(2, c['wmo_pk'] * .05), d0, 'C', nd=0)
+    if c.get('jeugdzorg_pct') is not None: T['jeugdzorg'] = yr(c['jeugdzorg_pct'], .5, d0, 'C')
+    r = e.get('rivm') or {}
+    for k, key, sc, sign, hi in [('tevrwo', 'b_tevr_wo', 1.2, -1, 100), ('slaap', 'b_sv_bu', .4, 1, 100), ('hitte', 'b_nverk_bi', 2, 1, 100), ('groen', 'b_tevr_gr', 1.5, -1, 100)]:
+        if r.get(key) is not None: T[k] = yr(r[key], sc, sign * d0, 'G', 0, hi)
+    l = e.get('lucht') or {}
+    if l.get('no2') is not None: T['no2'] = yr(l['no2'], 1.4, -0.9, 'G', 0, None)   # NO2 daalt landelijk
+    if l.get('pm25') is not None: T['pm25'] = yr(l['pm25'], .7, -0.9, 'G', 0, None)
+    if l.get('lden') is not None: T['lden'] = yr(l['lden'], .4, 0, 'G', 0, None)
+    if B.get('wb'):
+        T['wb'] = yr(B['wb']['totaal'], .15, -d0, 'W', 1, 10, real_last=not B['wb'].get('fictief'))
+    B['trend'] = {k: v for k, v in T.items() if v}
+PERIODS['H'] = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
+
 out = dict(
     gegenereerd='2026-12-02',
     buurten=[{kk_: v for kk_, v in B.items() if kk_ != 'stress'} for B in buurten.values()],
@@ -240,6 +324,7 @@ out = dict(
     wijken=[dict(code=w[0], naam=w[1], gemeente=w[2]) for w in geo['wk']],
     geo=dict(bu={bcode: g for bcode, _, _, _, _, g in geo['bu']}, gm=[[c, n_, g] for c, n_, g in geo['gm']]),
     lbm_kwantielen_nl=lbm['q'],
+    perioden=PERIODS,
     rivm_nl=rivm['nl'] if rivm else None,
     gemeenten_extra={gm: dict(veilig_thuis=vt['d'][gm] if vt else None, gezondheid=dict(zip(gez['keys'], gez['d'][gm])) if gez else None) for gm in ['NL'] + list(GMCODE.values())},
     gemeente_codes=GMCODE,
