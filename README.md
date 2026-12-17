@@ -15,7 +15,7 @@ DASHBOARD_USER=wooninvest DASHBOARD_PASSWORD='nieuw-wachtwoord' python3 scripts/
 Commit daarna alleen `data/dashboard-data.enc.json` (de onversleutelde `dashboard-data.json` staat in `.gitignore`).
 
 ## Privacy (AVG)
-- Er staan geen namen, adressen of huisnummers in de data; alles is geaggregeerd per complex (ALG), buurt en wijk.
+- Er staan geen namen of gegevens van bewoners in de data; alles is geaggregeerd per complex (ALG), buurt en wijk. Per cluster staat wel de MJOB-omschrijving (straat en huisnummerreeks van het complex).
 - Bedragen aan huurachterstand worden pas getoond vanaf 3 huishoudens met achterstand in een complex.
 - Het Excel-bronbestand hoort **niet** in deze repository (`.gitignore` sluit `*.xlsx` uit).
 - De onversleutelde `data/dashboard-data.json` staat in `.gitignore`; alleen de versleutelde versie wordt gepubliceerd.
@@ -26,9 +26,15 @@ Commit daarna alleen `data/dashboard-data.enc.json` (de onversleutelde `dashboar
 
 ## Data opnieuw opbouwen
 ```
-pip install pandas openpyxl numpy
+pip install pandas openpyxl numpy cryptography
 python3 scripts/build_data.py "pad/naar/Test Dashboard Leefbaarheid.xlsx"
+python3 scripts/build_clusters.py "pad/naar/map/met/MJOB-excels"
+DASHBOARD_USER=... DASHBOARD_PASSWORD=... python3 scripts/encrypt_data.py
 ```
+`build_clusters.py` voegt de ALG-clusters uit de meerjarenonderhoudsbegroting (MJOB 2028) toe: werkzaamheden 2027 t/m 2036, jaarbedragen 2027 t/m 2046 en een kaartlocatie per cluster (uit `data/open/alg_locaties.json`, PDOK Locatieserver). De MJOB-Excels zelf horen niet in de repository.
+
+## ALG-clusters op de kaart
+Elke stip is een cluster (ALG). De vulling is de complexstatus (groen/oranje/rood), navy is BOG of zorg zonder eigen status. Klik een stip of een rij in de complexentabel voor clustergegevens, een verzonnen vooraanzicht (illustratie, geen foto) en de werkzaamheden uit de MJOB, te filteren op jaar, bouwdeel en zoekwoord. Ligging: 52 clusters op adres, 86 op straat, 21 benaderd binnen de buurt; 15 BOG/zorg-clusters zonder bruikbaar adres staan alleen in de tabel.
 Dit leest de open data uit `data/open/` en schrijft `data/dashboard-data.json`. De fictieve data gebruikt een vaste seed, dus de uitkomst is reproduceerbaar.
 
 ## Bestanden
@@ -37,6 +43,7 @@ Dit leest de open data uit `data/open/` en schrijft `data/dashboard-data.json`. 
 - `scripts/encrypt_data.py` — versleutelt de data met de inloggegevens
 - `data/open/` — opgehaalde open data (grenzen, CBS, politie, Leefbaarometer, woonbeleving op wijkniveau)
 - `scripts/build_data.py` — bouwt de data
+- `scripts/build_clusters.py` — voegt ALG-clusters en MJOB-werkzaamheden toe
 - `BRONNEN.md` — overzicht van open databronnen
 
 ## Aannames
