@@ -111,6 +111,35 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{backgr
 .prose{max-width:75ch}.prose p,.prose li{font-size:15px}
 .note{background:var(--limes);border-left:4px solid var(--lime);padding:10px 14px;border-radius:6px;font-size:14px;margin:0}
 #loading{padding:40px 0;color:var(--mut)}
+/* ALG-clusters (MJOB) */
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;white-space:nowrap}
+.chk input{accent-color:var(--cob);width:16px;height:16px}
+.cl-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cob);border:2px solid var(--lime);vertical-align:-2px;margin-right:5px}
+.cluster{display:grid;gap:14px;padding:14px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.cluster{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,5fr)}}
+.cluster .card{background:#fff}
+.chead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:14px 14px 0}
+.chead h3{font-size:22px}
+.chead .x{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;cursor:pointer}
+.facade svg{display:block;width:100%;height:auto;border-radius:6px}
+.facade .cap{font-size:12px;color:var(--mut);margin-top:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mjob svg{display:block;width:100%;height:auto}
+.mjob .tot{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 6px}
+.mjob .tot b{display:block;font:600 20px Arial,Helvetica,sans-serif;color:var(--cob);font-variant-numeric:tabular-nums}
+.mjob .tot span{font-size:12.5px;color:var(--mut)}
+.mjob rect.y{cursor:pointer}
+.gbar{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:2px 10px;font-size:13px;margin-top:8px}
+.gbar .b{grid-column:1/-1;height:6px;border-radius:3px;background:var(--zone);overflow:hidden;margin-bottom:4px}.gbar .b i{display:block;height:100%;background:var(--cob)}
+.gbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.werk{padding:0 14px 14px}
+.werk .wf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:10px 0}
+.werk .wf label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.werk .wf select,.werk .wf input{min-width:0;font-size:14px;padding:6px 8px}
+.werk table td{white-space:normal}.werk table td.nw{white-space:nowrap}
+.werk tbody tr{cursor:default}
+.yrs{display:inline-block;font-size:12px;padding:1px 6px;border-radius:4px;background:var(--limes);color:var(--ink);white-space:nowrap}
 /* Leaflet 1.9.4 css (ingesloten) */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane > svg,.leaflet-pane > canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer {position: absolute;left: 0;top: 0;}.leaflet-container {overflow: hidden;}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow {-webkit-user-select: none;-moz-user-select: none;user-select: none;-webkit-user-drag: none;}.leaflet-tile::selection {background: transparent;}.leaflet-safari .leaflet-tile {image-rendering: -webkit-optimize-contrast;}.leaflet-safari .leaflet-tile-container {width: 1600px;height: 1600px;-webkit-transform-origin: 0 0;}.leaflet-marker-icon,.leaflet-marker-shadow {display: block;}.leaflet-container .leaflet-overlay-pane svg {max-width: none !important;max-height: none !important;}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile {max-width: none !important;max-height: none !important;width: auto;padding: 0;}.leaflet-container img.leaflet-tile {mix-blend-mode: plus-lighter;}.leaflet-container.leaflet-touch-zoom {-ms-touch-action: pan-x pan-y;touch-action: pan-x pan-y;}.leaflet-container.leaflet-touch-drag {-ms-touch-action: pinch-zoom;touch-action: none;touch-action: pinch-zoom;}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {-ms-touch-action: none;touch-action: none;}.leaflet-container {-webkit-tap-highlight-color: transparent;}.leaflet-container a {-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);}.leaflet-tile {filter: inherit;visibility: hidden;}.leaflet-tile-loaded {visibility: inherit;}.leaflet-zoom-box {width: 0;height: 0;-moz-box-sizing: border-box;box-sizing: border-box;z-index: 800;}.leaflet-overlay-pane svg {-moz-user-select: none;}.leaflet-pane         { z-index: 400; }.leaflet-tile-pane    { z-index: 200; }.leaflet-overlay-pane { z-index: 400; }.leaflet-shadow-pane  { z-index: 500; }.leaflet-marker-pane  { z-index: 600; }.leaflet-tooltip-pane   { z-index: 650; }.leaflet-popup-pane   { z-index: 700; }.leaflet-map-pane canvas { z-index: 100; }.leaflet-map-pane svg    { z-index: 200; }.leaflet-vml-shape {width: 1px;height: 1px;}.lvml {behavior: url(#default#VML);display: inline-block;position: absolute;}.leaflet-control {position: relative;z-index: 800;pointer-events: visiblePainted;pointer-events: auto;}.leaflet-top,.leaflet-bottom {position: absolute;z-index: 1000;pointer-events: none;}.leaflet-top {top: 0;}.leaflet-right {right: 0;}.leaflet-bottom {bottom: 0;}.leaflet-left {left: 0;}.leaflet-control {float: left;clear: both;}.leaflet-right .leaflet-control {float: right;}.leaflet-top .leaflet-control {margin-top: 10px;}.leaflet-bottom .leaflet-control {margin-bottom: 10px;}.leaflet-left .leaflet-control {margin-left: 10px;}.leaflet-right .leaflet-control {margin-right: 10px;}.leaflet-fade-anim .leaflet-popup {opacity: 0;-webkit-transition: opacity 0.2s linear;-moz-transition: opacity 0.2s linear;transition: opacity 0.2s linear;}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {opacity: 1;}.leaflet-zoom-animated {-webkit-transform-origin: 0 0;-ms-transform-origin: 0 0;transform-origin: 0 0;}svg.leaflet-zoom-animated {will-change: transform;}.leaflet-zoom-anim .leaflet-zoom-animated {-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);-moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);transition:         transform 0.25s cubic-bezier(0,0,0.25,1);}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile {-webkit-transition: none;-moz-transition: none;transition: none;}.leaflet-zoom-anim .leaflet-zoom-hide {visibility: hidden;}.leaflet-interactive {cursor: pointer;}.leaflet-grab {cursor: -webkit-grab;cursor:    -moz-grab;cursor:         grab;}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive {cursor: crosshair;}.leaflet-popup-pane,.leaflet-control {cursor: auto;}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable {cursor: move;cursor: -webkit-grabbing;cursor:    -moz-grabbing;cursor:         grabbing;}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane > svg path,.leaflet-tile-container {pointer-events: none;}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane > svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path {pointer-events: visiblePainted;pointer-events: auto;}.leaflet-container {background: #ddd;outline-offset: 1px;}.leaflet-container a {color: #0078A8;}.leaflet-zoom-box {border: 2px dotted #38f;background: rgba(255,255,255,0.5);}.leaflet-container {font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;font-size: 12px;font-size: 0.75rem;line-height: 1.5;}.leaflet-bar {box-shadow: 0 1px 5px rgba(0,0,0,0.65);border-radius: 4px;}.leaflet-bar a {background-color: #fff;border-bottom: 1px solid #ccc;width: 26px;height: 26px;line-height: 26px;display: block;text-align: center;text-decoration: none;color: black;}.leaflet-bar a,.leaflet-control-layers-toggle {background-position: 50% 50%;background-repeat: no-repeat;display: block;}.leaflet-bar a:hover,.leaflet-bar a:focus {background-color: #f4f4f4;}.leaflet-bar a:first-child {border-top-left-radius: 4px;border-top-right-radius: 4px;}.leaflet-bar a:last-child {border-bottom-left-radius: 4px;border-bottom-right-radius: 4px;border-bottom: none;}.leaflet-bar a.leaflet-disabled {cursor: default;background-color: #f4f4f4;color: #bbb;}.leaflet-touch .leaflet-bar a {width: 30px;height: 30px;line-height: 30px;}.leaflet-touch .leaflet-bar a:first-child {border-top-left-radius: 2px;border-top-right-radius: 2px;}.leaflet-touch .leaflet-bar a:last-child {border-bottom-left-radius: 2px;border-bottom-right-radius: 2px;}.leaflet-control-zoom-in,.leaflet-control-zoom-out {font: bold 18px 'Lucida Console', Monaco, monospace;text-indent: 1px;}.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {font-size: 22px;}.leaflet-control-layers {box-shadow: 0 1px 5px rgba(0,0,0,0.4);background: #fff;border-radius: 5px;}.leaflet-control-layers-toggle {width: 36px;height: 36px;}.leaflet-retina .leaflet-control-layers-toggle {background-size: 26px 26px;}.leaflet-touch .leaflet-control-layers-toggle {width: 44px;height: 44px;}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle {display: none;}.leaflet-control-layers-expanded .leaflet-control-layers-list {display: block;position: relative;}.leaflet-control-layers-expanded {padding: 6px 10px 6px 6px;color: #333;background: #fff;}.leaflet-control-layers-scrollbar {overflow-y: scroll;overflow-x: hidden;padding-right: 5px;}.leaflet-control-layers-selector {margin-top: 2px;position: relative;top: 1px;}.leaflet-control-layers label {display: block;font-size: 13px;font-size: 1.08333em;}.leaflet-control-layers-separator {height: 0;border-top: 1px solid #ddd;margin: 5px -10px 5px -6px;}.leaflet-default-icon-path {}.leaflet-container .leaflet-control-attribution {background: #fff;background: rgba(255, 255, 255, 0.8);margin: 0;}.leaflet-control-attribution,.leaflet-control-scale-line {padding: 0 5px;color: #333;line-height: 1.4;}.leaflet-control-attribution a {text-decoration: none;}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus {text-decoration: underline;}.leaflet-attribution-flag {display: inline !important;vertical-align: baseline !important;width: 1em;height: 0.6669em;}.leaflet-left .leaflet-control-scale {margin-left: 5px;}.leaflet-bottom .leaflet-control-scale {margin-bottom: 5px;}.leaflet-control-scale-line {border: 2px solid #777;border-top: none;line-height: 1.1;padding: 2px 5px 1px;white-space: nowrap;-moz-box-sizing: border-box;box-sizing: border-box;background: rgba(255, 255, 255, 0.8);text-shadow: 1px 1px #fff;}.leaflet-control-scale-line:not(:first-child) {border-top: 2px solid #777;border-bottom: none;margin-top: -2px;}.leaflet-control-scale-line:not(:first-child):not(:last-child) {border-bottom: 2px solid #777;}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {box-shadow: none;}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {border: 2px solid rgba(0,0,0,0.2);background-clip: padding-box;}.leaflet-popup {position: absolute;text-align: center;margin-bottom: 20px;}.leaflet-popup-content-wrapper {padding: 1px;text-align: left;border-radius: 12px;}.leaflet-popup-content {margin: 13px 24px 13px 20px;line-height: 1.3;font-size: 13px;font-size: 1.08333em;min-height: 1px;}.leaflet-popup-content p {margin: 17px 0;margin: 1.3em 0;}.leaflet-popup-tip-container {width: 40px;height: 20px;position: absolute;left: 50%;margin-top: -1px;margin-left: -20px;overflow: hidden;pointer-events: none;}.leaflet-popup-tip {width: 17px;height: 17px;padding: 1px;margin: -10px auto 0;pointer-events: auto;-webkit-transform: rotate(45deg);-moz-transform: rotate(45deg);-ms-transform: rotate(45deg);transform: rotate(45deg);}.leaflet-popup-content-wrapper,.leaflet-popup-tip {background: white;color: #333;box-shadow: 0 3px 14px rgba(0,0,0,0.4);}.leaflet-container a.leaflet-popup-close-button {position: absolute;top: 0;right: 0;border: none;text-align: center;width: 24px;height: 24px;font: 16px/24px Tahoma, Verdana, sans-serif;color: #757575;text-decoration: none;background: transparent;}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus {color: #585858;}.leaflet-popup-scrolled {overflow: auto;}.leaflet-oldie .leaflet-popup-content-wrapper {-ms-zoom: 1;}.leaflet-oldie .leaflet-popup-tip {width: 24px;margin: 0 auto;-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip {border: 1px solid #999;}.leaflet-div-icon {background: #fff;border: 1px solid #666;}.leaflet-tooltip {position: absolute;padding: 6px;background-color: #fff;border: 1px solid #fff;border-radius: 3px;color: #222;white-space: nowrap;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;pointer-events: none;box-shadow: 0 1px 3px rgba(0,0,0,0.4);}.leaflet-tooltip.leaflet-interactive {cursor: pointer;pointer-events: auto;}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {position: absolute;pointer-events: none;border: 6px solid transparent;background: transparent;content: "";}.leaflet-tooltip-bottom {margin-top: 6px;}.leaflet-tooltip-top {margin-top: -6px;}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before {left: 50%;margin-left: -6px;}.leaflet-tooltip-top:before {bottom: 0;margin-bottom: -12px;border-top-color: #fff;}.leaflet-tooltip-bottom:before {top: 0;margin-top: -12px;margin-left: -6px;border-bottom-color: #fff;}.leaflet-tooltip-left {margin-left: -6px;}.leaflet-tooltip-right {margin-left: 6px;}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {top: 50%;margin-top: -6px;}.leaflet-tooltip-left:before {right: 0;margin-right: -12px;border-left-color: #fff;}.leaflet-tooltip-right:before {left: 0;margin-left: -12px;border-right-color: #fff;}@media print {.leaflet-control {-webkit-print-color-adjust: exact;print-color-adjust: exact;}}
 .leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent;font:13px Arial,Helvetica,sans-serif}
@@ -166,17 +195,18 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{backgr
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="btn ghost" id="all" type="button" style="padding:6px 12px;font-size:14px" hidden>Alles tonen</button>
           <div class="seg" id="lvl"><button data-v="bu" aria-pressed="true">Buurt</button><button data-v="wk" aria-pressed="false">Wijk</button></div>
+          <label class="chk"><input type="checkbox" id="showCl" checked> ALG-clusters</label>
           <select id="fInd" aria-label="Kleur de kaart op"></select>
         </div>
       </div>
       <div id="map"></div>
-      <div class="legend"><span><i class="dot G"></i>Groen</span><span><i class="dot O"></i>Oranje</span><span><i class="dot R"></i>Rood</span><span><i class="dot N"></i>Geen WoonInvest-bezit of geen data</span><span style="color:var(--cob);font-weight:700">Klik op een buurt of wijk voor details</span><span id="bgNote"></span></div>
+      <div class="legend"><span><i class="dot G"></i>Groen</span><span><i class="dot O"></i>Oranje</span><span><i class="dot R"></i>Rood</span><span><i class="dot N"></i>Geen WoonInvest-bezit of geen data</span><span><i class="cl-dot"></i>ALG-cluster (vulling = complexstatus, navy = BOG/zorg)</span><span style="color:var(--cob);font-weight:700">Klik op een buurt of wijk voor details</span><span id="bgNote"></span></div>
     </section>
     <section class="panel" id="side"></section>
   </div>
 
   <section class="panel" id="cplx" hidden style="margin-bottom:18px">
-    <div class="ph"><h2 id="cTitle">Complexen (ALG)</h2><span class="sub">Klik een complex voor schouwrapport, plaatsingen en onderhoud</span></div>
+    <div class="ph"><h2 id="cTitle">Complexen (ALG)</h2><span class="sub">Klik een complex of een stip op de kaart voor clustergegevens, werkzaamheden (MJOB) en schouw</span></div>
     <div class="scroll" style="max-height:460px"><table id="cTable"></table></div>
     <div id="cDetail"></div>
   </section>
@@ -194,7 +224,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--zone)}tbody tr.on{backgr
     <p>Elke indicator wordt omgezet naar een risicoscore van 0 tot 100. Op of onder de groen-drempel is dat 0, op of boven de rood-drempel 100, daartussen loopt het lineair op. Voor indicatoren waar hoger beter is (zoals de Leefbaarometer of het rapportcijfer) liggen de drempels andersom.</p>
     <p>De eindscore van een buurt is het gewogen gemiddelde van de risicoscores. Ontbreekt een indicator voor een buurt (bijvoorbeeld door CBS-geheimhouding bij kleine buurten), dan telt hij niet mee en worden de overige gewichten opnieuw verdeeld. Een buurt is groen onder de eerste kleurgrens, rood vanaf de tweede, en oranje daartussen.</p>
     <p>Interne indicatoren worden per complex (ALG) berekend en naar buurt opgeteld, gewogen naar het aantal woningen. Een complex krijgt een eigen kleur op basis van alleen de interne indicatoren. Op wijkniveau is de score het gemiddelde van de buurten, gewogen naar het aantal WoonInvest-woningen.</p>
-    <p class="note">Huurachterstanden zijn alleen getoond als totaal per complex en bedragen pas vanaf 3 huishoudens met achterstand. Er staan geen namen, adressen of huisnummers in dit dashboard.</p>
+    <p class="note">Huurachterstanden zijn alleen getoond als totaal per complex en bedragen pas vanaf 3 huishoudens met achterstand. Er staan geen namen of gegevens van bewoners in dit dashboard. Per cluster staat wel de omschrijving uit de MJOB (straat en huisnummerreeks van het complex); die is niet te herleiden tot personen.</p>
   </section>
 
   <section class="sect" id="bronnen" hidden>
@@ -262,7 +292,7 @@ const col=s=>s==null?'N':s<CUT.O?'G':s<CUT.R?'O':'R';
 const NAAM={G:'Groen',O:'Oranje',R:'Rood',N:'Geen data'};
 const SV={G:0,O:50,R:100};
 
-let D,BU={},ALG=[],state={gm:'',wk:'',bu:'',lvl:'bu',ind:'_score',alg:null,open:null};
+let D,BU={},ALG=[],state={gm:'',wk:'',bu:'',lvl:'bu',ind:'_score',alg:null,open:null,wy:'',we:'',wq:'',wall:false};
 
 // ---- aggregatie ----
 function aggInt(list){
@@ -326,6 +356,7 @@ function initMap(){
   p.on('mouseout',()=>paint());
   layers[b.code]=p;
  }
+ initClusters();
  fit();
 }
 function indVal(b){if(state.ind==='_score')return state.lvl==='wk'?wijkScore(b.wijk):b.score;const v=b.vals[state.ind];return b.int?risk(state.ind,v):null}
@@ -341,6 +372,7 @@ function paint(){
   layers[b.code].bindTooltip((state.lvl==='wk'?`<b>${esc(wkName(b.wijk))}</b><br>buurt ${esc(b.naam)}<br>`:`<b>${esc(b.naam)}</b><br>${esc(wkName(b.wijk))}<br>`)+(b.int?`${state.ind==='_score'?'Score '+fmt(s,0):esc(ii.l)+': '+(ii.abs&&b.int?fmt(b.int[ii.abs],0):fmt(raw,2))} · ${NAAM[c]}<br>${b.int.n} woningen in ${b.int.complexen} complexen`:'Geen WoonInvest-bezit'),{sticky:true});
   if(sel)layers[b.code].bringToFront();
  }
+ paintClusters();
 }
 function fit(){const ids=selList().map(b=>b.code);const g=L.featureGroup(ids.map(i=>layers[i]));if(ids.length)map.fitBounds(g.getBounds(),{padding:[20,20],maxZoom:14})}
 
@@ -470,16 +502,181 @@ function renderSide(){
  $('#side').innerHTML=h;
 }
 
+// ---- ALG-clusters (MJOB) ----
+let clLayer,clMk={},clPane;
+const CL=()=>D.clusters||{};
+const CJ=()=>D.cluster_jaren||[];
+const algRec=a=>ALG.find(x=>x.alg===a);
+const PORT=p=>(p||'').replace(/ woningen$/,'').replace(' (beheer uitbesteed)','');
+const LOCN={adres:'op adres gevonden',straat:'op straat gevonden (midden van de straat)',buurt:'benaderd: vaste plek binnen de buurt'};
+const yrsOf=j=>{if(j.includes('-')){const [a,b]=j.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)}return j.split(',').map(Number)};
+const yrsTxt=j=>j.includes('-')?j.replace('-',' t/m '):j.replace(/,/g,', ');
+function clColor(a){const r=algRec(a);return r?resolved(colorVar(col(r.score))):resolved('--cob')}
+function clRadius(){const z=map?map.getZoom():12;return z<12.5?4:z<14?6:z<15.5?8:10}
+function initClusters(){
+ clPane=map.createPane('cl');clPane.style.zIndex=450;
+ clLayer=L.featureGroup();
+ for(const [a,c] of Object.entries(CL())){
+  if(!c.ll)continue;
+  const m=L.circleMarker(c.ll,{pane:'cl',radius:clRadius(),weight:2,color:'#CEDC00',fillOpacity:1,fillColor:clColor(a)});
+  const r=algRec(a);
+  m.bindTooltip(`<b>${a}</b> · ${esc(PORT(c.port))}<br>${esc(c.oms)}<br>${r?`${r.n} woningen · ${esc(r.soort)}<br>`:''}MJOB ${CJ()[0]}–${CJ()[9]}: ${eur(c.tot10)}`,{direction:'top',offset:[0,-6]});
+  m.on('click',e=>{L.DomEvent.stopPropagation(e);selectCluster(a,true)});
+  clMk[a]=m;m.addTo(clLayer);
+ }
+ if($('#showCl').checked)clLayer.addTo(map);
+ $('#showCl').onchange=e=>{e.target.checked?clLayer.addTo(map):clLayer.remove()};
+ map.on('zoomend',paintClusters);
+}
+function paintClusters(){
+ if(!clLayer)return;const R=clRadius();
+ for(const [a,m] of Object.entries(clMk)){const on=state.alg===a;m.setStyle({radius:on?R+4:R,weight:on?4:(R<5?1.5:2),color:on?'#CEDC00':(R<5?'#ffffff':'#CEDC00'),fillColor:on?resolved('--cob'):clColor(a)});if(on)m.bringToFront()}
+}
+function selectCluster(a,fromMap){
+ state.alg=state.alg===a&&!fromMap?null:a;state.wy='';state.we='';state.wq='';state.wall=false;
+ const c=CL()[a],bu=c?.buurt||algRec(a)?.buurt;
+ if(state.alg&&bu&&BU[bu]){state.bu=bu;state.wk=BU[bu].wijk;state.gm=BU[bu].gemeente;syncFilters()}
+ render(false);
+ if(state.alg&&!fromMap&&c?.ll&&map)map.setView(c.ll,Math.max(map.getZoom(),15));
+ if(state.alg&&fromMap)document.getElementById('cDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// verzonnen vooraanzicht: deterministisch uit clusternummer, type, bouwjaar en aantal woningen
+function rng(seed){let s=0;for(const ch of String(seed))s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function facadeSpec(a,c){
+ const r=algRec(a),R=rng(a),p=c?.port||'',o=(c?.oms||'').toLowerCase();
+ let t=r?.soort||'';
+ if(!r){t=/parkeer|garage|gar\./.test(o)?'Garage':/zorg/i.test(p)||/wzh|groeps|zorg/.test(o)?'Zorg':'Bedrijfsruimte'}
+ const bj=r?.bouwjaar??(t==='Zorg'?2005:1990),n=r?.n??0;
+ let lagen;
+ if(t==='Eengezinswoning')lagen=2;else if(t==='Seniorenwoning')lagen=R()<.6?1:2;else if(t==='Appartement zonder lift')lagen=3+Math.floor(R()*2);
+ else if(t==='Appartement met lift')lagen=Math.min(12,Math.max(4,Math.round(4+n/40+R()*2)));else if(t==='Kamer')lagen=3;
+ else if(t==='Zorg')lagen=4+Math.floor(R()*2);else if(t==='Garage')lagen=1;else lagen=1+Math.floor(R()*2);
+ return {t,bj,n,lagen,R,kap:(t==='Eengezinswoning'||t==='Seniorenwoning')?(bj<1975||R()<.5):bj<1940};
+}
+function facade(a,c){
+ const S=facadeSpec(a,c),R=S.R,W=380,H=230,gy=200;
+ const era=S.bj<1940?0:S.bj<1970?1:S.bj<1990?2:S.bj<2010?3:4;
+ const brick=[['#9C4A33','#7F3A28'],['#D9C08A','#BFA56F'],['#7A4E36','#5E3A27'],['#B9573E','#E9E4DA'],['#8C8F94','#C79A6B']][era];
+ const frame=['#F4F0E6','#FFFFFF','#3B2A20','#2E3B4E','#2A2F36'][era];
+ const glass='#9FC3DA';
+ let g=`<defs><linearGradient id="sky${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8F3"/><stop offset="1" stop-color="#F6F9FC"/></linearGradient></defs>`;
+ g+=`<rect width="${W}" height="${H}" fill="url(#sky${a})"/><rect y="${gy}" width="${W}" height="${H-gy}" fill="#C9D3C0"/><rect y="${gy}" width="${W}" height="7" fill="#AEB7A6"/>`;
+ const bw=S.t==='Eengezinswoning'||S.t==='Seniorenwoning'?300:S.t==='Garage'?320:S.lagen>7?170:280;
+ const x0=(W-bw)/2,lh=Math.min(S.t==='Garage'?46:S.lagen<=2?54:44,(gy-34-(S.kap?40:8))/S.lagen),top=gy-lh*S.lagen;
+ // gevel
+ const wall=era===3&&R()<.6?brick[1]:brick[0];
+ g+=`<rect x="${x0}" y="${top}" width="${bw}" height="${gy-top}" fill="${wall}"/>`;
+ if(era===3)g+=`<rect x="${x0}" y="${gy-lh}" width="${bw}" height="${lh}" fill="${brick[0]}"/>`;
+ if(era===4)g+=`<rect x="${x0+bw*.62}" y="${top}" width="${bw*.38}" height="${gy-top}" fill="${brick[1]}"/>`+Array.from({length:Math.floor(bw*.38/6)},(_,i)=>`<line x1="${x0+bw*.62+i*6+3}" x2="${x0+bw*.62+i*6+3}" y1="${top}" y2="${gy}" stroke="#A97E52" stroke-width="1"/>`).join('');
+ // dak
+ if(S.kap){const oh=8;g+=`<polygon points="${x0-oh},${top} ${x0+bw+oh},${top} ${x0+bw-20},${top-38} ${x0+20},${top-38}" fill="${era===0?'#5B3B32':'#4A4F57'}"/>`;
+  if(S.t==='Eengezinswoning')for(let i=0;i<3;i++){const dx=x0+30+i*(bw-60)/2.4;g+=`<rect x="${dx}" y="${top-30}" width="34" height="20" fill="#E9ECEF"/><rect x="${dx+4}" y="${top-26}" width="26" height="14" fill="${glass}"/>`}}
+ else g+=`<rect x="${x0-4}" y="${top-6}" width="${bw+8}" height="7" fill="${era>=3?'#3A3F46':'#E2E2DD'}"/>`;
+ if(S.t==='Appartement met lift'&&!S.kap)g+=`<rect x="${x0+bw*.44}" y="${top-18}" width="${bw*.12}" height="14" fill="#6B7380"/>`;
+ // ramen per laag
+ if(S.t==='Garage'){const k=Math.max(4,Math.min(9,Math.round(bw/38)));const w=(bw-12)/k;for(let i=0;i<k;i++){g+=`<rect x="${x0+6+i*w+3}" y="${top+6}" width="${w-6}" height="${gy-top-6}" fill="${['#D8DCE1','#B9C2CC','#CEDC00'][i%7===3?2:i%2]}"/><line x1="${x0+6+i*w+3}" x2="${x0+6+i*w+w-3}" y1="${top+18}" y2="${top+18}" stroke="#8C96A1"/>`}}
+ else{
+  const unitW=S.t==='Eengezinswoning'||S.t==='Seniorenwoning'?bw/Math.max(3,Math.min(6,Math.round(4+R()*2))):bw/Math.max(3,Math.round(bw/52));
+  const cols=Math.round(bw/unitW);
+  for(let l=0;l<S.lagen;l++){const y=gy-(l+1)*lh;
+   for(let k=0;k<cols;k++){const ux=x0+k*unitW;
+    if(l===0&&(S.t==='Eengezinswoning'||S.t==='Seniorenwoning')){g+=`<rect x="${ux+8}" y="${y+lh*.22}" width="${unitW*.22}" height="${lh*.78}" fill="${['#1F4E79','#7A2E2E','#2E5E3A','#002E5D'][Math.floor(R()*4)]}"/><rect x="${ux+unitW*.38}" y="${y+lh*.2}" width="${unitW*.5}" height="${lh*.52}" fill="${frame}"/><rect x="${ux+unitW*.38+3}" y="${y+lh*.2+3}" width="${unitW*.5-6}" height="${lh*.52-6}" fill="${glass}"/>`;continue}
+    if(l===0&&k===Math.floor(cols/2)&&S.t!=='Eengezinswoning'){g+=`<rect x="${ux+unitW*.2}" y="${y+lh*.15}" width="${unitW*.6}" height="${lh*.85}" fill="${frame}"/><rect x="${ux+unitW*.25}" y="${y+lh*.2}" width="${unitW*.5}" height="${lh*.8}" fill="${glass}"/>`+(S.t==='Zorg'?`<rect x="${ux-6}" y="${y+lh*.08}" width="${unitW+12}" height="5" fill="#CEDC00"/>`:'');continue}
+    const ww=era===1||era===4?unitW*.78:unitW*.55,wx=ux+(unitW-ww)/2,wh=lh*(era===0?.58:.52);
+    g+=`<rect x="${wx}" y="${y+lh*.2}" width="${ww}" height="${wh}" fill="${frame}"/><rect x="${wx+2.5}" y="${y+lh*.2+2.5}" width="${ww-5}" height="${wh-5}" fill="${glass}"/>`;
+    if(era===0)g+=`<line x1="${wx+ww/2}" x2="${wx+ww/2}" y1="${y+lh*.2}" y2="${y+lh*.2+wh}" stroke="${frame}" stroke-width="2"/>`;
+    if(l>0&&(S.t.startsWith('Appartement')||S.t==='Zorg'||S.t==='Kamer')&&(era>=1)&&(k%2===(l%2)||era===2))g+=`<rect x="${ux+unitW*.12}" y="${y+lh*.7}" width="${unitW*.76}" height="${lh*.3}" fill="${era===2?'#D9D4C7':'#E9EDF2'}" stroke="#5A6778" stroke-width=".8"/>`;
+   }
+   if(l>0&&S.t==='Appartement zonder lift'&&era===1)g+=`<line x1="${x0}" x2="${x0+bw}" y1="${y+lh}" y2="${y+lh}" stroke="#A88F60" stroke-width="1.5"/>`;
+  }
+  if(S.t==='Eengezinswoning'||S.t==='Seniorenwoning')for(let k=1;k<cols;k++)g+=`<line x1="${x0+k*unitW}" x2="${x0+k*unitW}" y1="${top}" y2="${gy}" stroke="${brick[1]}" stroke-width="2"/>`;
+ }
+ // groen
+ const tr=(x,s)=>`<rect x="${x-2}" y="${gy-22*s}" width="4" height="${22*s}" fill="#6B4F3A"/><circle cx="${x}" cy="${gy-28*s}" r="${14*s}" fill="#5E8C4E"/><circle cx="${x+8*s}" cy="${gy-22*s}" r="${10*s}" fill="#6E9E5B"/>`;
+ g+=tr(x0-18,1)+(R()<.6?tr(x0+bw+20,.85):'');
+ // naambord
+ g+=`<rect x="10" y="10" width="${a.length*8+22}" height="22" rx="4" fill="#002E5D"/><text x="21" y="26" font-size="13" font-weight="700" fill="#CEDC00" font-family="Arial">${a}</text>`;
+ return {svg:`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verzonnen vooraanzicht van ${a}">${g}</svg>`,S};
+}
+
+function mjobChart(c){
+ const J=CJ(),v=c.jaren,Wd=360,Hd=130,l=8,r=8,tp=14,bt=22,mx=Math.max(...v,1),bw=(Wd-l-r)/J.length;
+ let g='';
+ J.forEach((j,i)=>{const h=(v[i]/mx)*(Hd-tp-bt),x=l+i*bw,on=String(j)===String(state.wy),in10=i<10;
+  g+=`<g><title>${j}: ${eur(v[i])}${in10?'':' (buiten 10-jaarsperiode)'}</title><rect class="${in10?'y':''}" data-y="${in10?j:''}" x="${x+1.5}" y="${Hd-bt-h}" width="${bw-3}" height="${Math.max(h,1)}" rx="2" fill="${on?'#CEDC00':in10?'#002E5D':'#9AA8BA'}"/></g>`;
+  if(i%3===0)g+=`<text x="${x+bw/2}" y="${Hd-7}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${j}</text>`});
+ g+=`<line x1="${l}" x2="${Wd-r}" y1="${Hd-bt}" y2="${Hd-bt}" stroke="var(--line)"/><text x="${l}" y="10" font-size="10.5" fill="var(--mut)">max ${eur(mx)}</text>`;
+ return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Geraamde onderhoudskosten per jaar">${g}</svg>`;
+}
+function werkRows(c){
+ let L=c.werk;
+ if(state.wy)L=L.filter(w=>yrsOf(w.j).includes(+state.wy));
+ if(state.we)L=L.filter(w=>w.e===state.we);
+ if(state.wq){const q=state.wq.toLowerCase();L=L.filter(w=>(w.o+' '+(w.d||'')+' '+w.e).toLowerCase().includes(q))}
+ return L;
+}
+function werkTable(c){
+ const L=werkRows(c),show=state.wall?L:L.slice(0,40),tot=L.reduce((s,w)=>s+(state.wy?w.b/yrsOf(w.j).length:w.b),0);
+ const els=[...new Set(c.werk.map(w=>w.e))].sort();
+ return `<div class="werk"><h4 style="margin:14px 0 0;font-size:16px;color:var(--cob)">Werkzaamheden ${CJ()[0]} t/m ${CJ()[9]} <span class="tag">MJOB 2028, intern</span></h4>
+ <div class="wf"><label>Jaar<select id="wy"><option value="">Alle jaren</option>${CJ().slice(0,10).map(j=>`<option ${String(j)===String(state.wy)?'selected':''}>${j}</option>`).join('')}</select></label>
+ <label>Bouwdeel<select id="we"><option value="">Alle bouwdelen</option>${els.map(e=>`<option ${e===state.we?'selected':''}>${esc(e)}</option>`).join('')}</select></label>
+ <label>Zoek<input id="wq" type="search" placeholder="bijv. dak, schilder, lift" value="${esc(state.wq||'')}"></label>
+ <span class="sub" style="padding-bottom:6px">${L.length} regels · ${eur(tot)}${state.wy?' in '+state.wy:' in 10 jaar'}</span></div>
+ ${L.length?`<div class="scroll" style="max-height:420px"><table><thead><tr><th>Jaar</th><th>Bouwdeel</th><th>Werkzaamheid</th><th class="num">Hoeveelheid</th><th class="num">Cyclus</th><th class="num">Raming</th></tr></thead><tbody>${show.map(w=>`<tr><td class="nw"><span class="yrs">${esc(state.wy||yrsTxt(w.j))}</span></td><td>${esc(w.e)}</td><td>${esc(w.o)}${w.d?`<div class="sub">${esc(w.d)}</div>`:''}</td><td class="num">${fmt(w.h,1)} ${esc(w.eh)}</td><td class="num">${w.c?esc(w.c)+' jr':'–'}</td><td class="num">${eur(state.wy?w.b/yrsOf(w.j).length:w.b)}</td></tr>`).join('')}</tbody></table></div>
+ ${L.length>show.length?`<button class="btn ghost" id="wall" style="margin-top:8px;padding:6px 12px;font-size:14px">Toon alle ${L.length} regels</button>`:''}`:'<p class="sub">Geen werkzaamheden met deze filters.</p>'}
+ <p class="sub" style="margin:8px 0 0">Raming is het totaal over de getoonde jaren (bij één jaar: dat jaar). Bron: WoonInvest MJOB 2028 (work in progress).</p></div>`;
+}
+function clusterBlock(a){
+ const c=CL()[a],r=algRec(a);if(!c&&!r)return'';
+ const F=facade(a,c),S=F.S,bu=BU[c?.buurt||r?.buurt];
+ const tot=c?c.tot10:0,pw=r&&r.n&&tot?tot/r.n/10:null;
+ const maxG=c?Math.max(...c.groepen.map(x=>x[1]),1):1;
+ let h=`<div class="chead"><div><p class="sub" style="margin:0">${esc(PORT(c?.port)||'Complex')}${bu?' · '+esc(bu.naam)+' · '+esc(bu.gemeente):''}</p><h3>${a}${c?' · '+esc(c.oms):''}</h3></div><button class="x" id="clClose">Sluiten</button></div>
+ <div class="cluster">
+ <div class="card facade"><h4>Vooraanzicht <span class="tag f">verzonnen</span></h4>${F.svg}<p class="cap">Illustratie gegenereerd uit type, bouwjaar en aantal woningen. Geen echte foto.</p></div>
+ <div class="card"><h4>Clustergegevens</h4><dl class="kv">
+  <dt>ALG</dt><dd>${a}</dd>
+  ${c?`<dt>Omschrijving</dt><dd>${esc(c.oms)}</dd><dt>Portefeuille</dt><dd>${esc(PORT(c.port))}</dd>`:''}
+  ${bu?`<dt>Buurt</dt><dd>${esc(bu.naam)} (${esc(wkName(bu.wijk))})</dd>`:''}
+  ${r?`<dt>Woningen</dt><dd>${r.n}</dd><dt>Type</dt><dd>${esc(r.soort)}</dd><dt>Bouwjaar</dt><dd>${r.bouwjaar??'onbekend'}</dd><dt>Energielabel</dt><dd>${esc(r.label??'onbekend')} <span class="sub">meest voorkomend</span></dd>`:`<dt>Type</dt><dd>${esc(S.t)}</dd>`}
+  <dt>Bouwlagen</dt><dd>${S.lagen} <span class="tag f">fictief</span></dd>
+  ${r?`<dt>Status</dt><dd><span class="pill ${col(r.score)}">${Math.round(r.score)} · ${NAAM[col(r.score)]}</span></dd>`:''}
+  <dt>Op de kaart</dt><dd style="font-weight:400">${c?.loc?esc(LOCN[c.loc]):'geen locatie gevonden'}</dd>
+ </dl></div>
+ <div class="card mjob"><h4>Meerjarenonderhoud <span class="tag">MJOB 2028</span></h4>${c?`<div class="tot"><div><b>${eur(tot)}</b><span>${CJ()[0]} t/m ${CJ()[9]}</span></div>${pw?`<div><b>${eur(pw)}</b><span>per woning per jaar</span></div>`:''}<div><b>${c.werk.length}</b><span>werkregels</span></div></div>${mjobChart(c)}<p class="sub" style="margin:2px 0 0">Klik een jaar om de werkzaamheden te filteren. Grijs: na ${CJ()[9]}.</p>
+ <div class="gbar">${c.groepen.filter(x=>x[1]).map(([gn,v])=>`<span>${esc(gn)}</span><span class="v">${eur(v)}</span><span class="b"><i style="width:${v/maxG*100}%"></i></span>`).join('')}</div>`:'<p class="sub">Dit complex staat niet in de MJOB-bestanden.</p>'}</div>
+ </div>`;
+ if(c)h+=werkTable(c);
+ return h;
+}
+function bindCluster(a){
+ const c=CL()[a];
+ $('#clClose')?.addEventListener('click',()=>{state.alg=null;render()});
+ if(!c)return;
+ const rer=()=>{const y=scrollY;renderComplex();paintClusters();scrollTo(0,y)};
+ $('#cDetail').querySelectorAll('rect.y').forEach(rc=>rc.addEventListener('click',()=>{const y=rc.dataset.y;state.wy=state.wy===y?'':y;state.wall=false;rer()}));
+ $('#wy')?.addEventListener('change',e=>{state.wy=e.target.value;state.wall=false;rer()});
+ $('#we')?.addEventListener('change',e=>{state.we=e.target.value;state.wall=false;rer()});
+ $('#wq')?.addEventListener('input',e=>{state.wq=e.target.value;clearTimeout(bindCluster.t);bindCluster.t=setTimeout(()=>{rer();const q=$('#wq');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)});
+ $('#wall')?.addEventListener('click',()=>{state.wall=true;rer()});
+}
+
 // ---- complexen ----
 const shv=a=>`<span class="shv">${['Schoon','Heel','Veilig'].map(d=>`<span class="${a.schouw[d].kleur}" title="${d}: ${NAAM[a.schouw[d].kleur]}">${d[0]}</span>`).join('')}</span>`;
 function renderComplex(){
- const list=selList().flatMap(b=>b.algs).sort((a,b)=>(b.score??0)-(a.score??0));
- $('#cTitle').textContent=`Complexen (ALG) · ${list.length}`;
- $('#cTable').innerHTML=`<thead><tr><th>Status</th><th>ALG</th><th>Buurt</th><th>Type</th><th class="num">Won.</th><th class="num">Bouwjaar</th><th>Label</th><th class="num">Achterst.</th><th class="num">Mutatie</th><th class="num">Overlast</th><th class="num">Kwetsb.</th><th>Schouw</th></tr></thead><tbody>`+
- list.map(a=>`<tr data-a="${a.alg}" class="${state.alg===a.alg?'on':''}"><td><span class="pill ${col(a.score)}">${Math.round(a.score)}</span></td><td>${a.alg}</td><td>${esc(BU[a.buurt].naam)}</td><td>${esc(a.soort)}</td><td class="num">${a.n}</td><td class="num">${a.bouwjaar??'–'}</td><td>${esc(a.label??'–')}</td><td class="num">${fmt(a.achterstand.pct)}%</td><td class="num">${fmt(a.mutatie)}%</td><td class="num">${a.overlast}</td><td class="num">${a.kwetsbaar.totaal}</td><td>${shv(a)}</td></tr>`).join('')+'</tbody>';
- $('#cTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{state.alg=tr.dataset.a===state.alg?null:tr.dataset.a;renderComplex()});
+ const bl=selList(),codes=new Set(bl.map(b=>b.code)),allView=!state.gm&&!state.wk&&!state.bu;
+ const list=bl.flatMap(b=>b.algs).sort((a,b)=>(b.score??0)-(a.score??0));
+ const extra=Object.entries(CL()).filter(([a,c])=>!algRec(a)&&(allView||codes.has(c.buurt))).map(([a])=>a).sort();
+ $('#cTitle').textContent=`Complexen (ALG) · ${list.length}${extra.length?` + ${extra.length} BOG/zorg`:''}`;
+ const mj=a=>CL()[a]?eur(CL()[a].tot10):'–';
+ $('#cTable').innerHTML=`<thead><tr><th>Status</th><th>ALG</th><th>Buurt</th><th>Type</th><th class="num">Won.</th><th class="num">Bouwjaar</th><th>Label</th><th class="num">Achterst.</th><th class="num">Mutatie</th><th class="num">Overlast</th><th class="num">Kwetsb.</th><th>Schouw</th><th class="num">MJOB ${CJ()[0]}–${String(CJ()[9]||'').slice(2)}</th></tr></thead><tbody>`+
+ list.map(a=>`<tr data-a="${a.alg}" class="${state.alg===a.alg?'on':''}"><td><span class="pill ${col(a.score)}">${Math.round(a.score)}</span></td><td>${a.alg}</td><td>${esc(BU[a.buurt].naam)}</td><td>${esc(a.soort)}</td><td class="num">${a.n}</td><td class="num">${a.bouwjaar??'–'}</td><td>${esc(a.label??'–')}</td><td class="num">${fmt(a.achterstand.pct)}%</td><td class="num">${fmt(a.mutatie)}%</td><td class="num">${a.overlast}</td><td class="num">${a.kwetsbaar.totaal}</td><td>${shv(a)}</td><td class="num">${mj(a.alg)}</td></tr>`).join('')+
+ extra.map(a=>{const c=CL()[a];return `<tr data-a="${a}" class="${state.alg===a?'on':''}"><td><span class="pill N">${esc(PORT(c.port)==='BOG'?'BOG':'Zorg')}</span></td><td>${a}</td><td>${esc(BU[c.buurt]?.naam??'–')}</td><td>${esc(c.oms)}</td><td class="num">–</td><td class="num">–</td><td>–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>–</td><td class="num">${mj(a)}</td></tr>`}).join('')+'</tbody>';
+ $('#cTable').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>selectCluster(tr.dataset.a,false));
  const a=ALG.find(x=>x.alg===state.alg);
- $('#cDetail').innerHTML=a?`<div class="detail">
+ $('#cDetail').innerHTML=state.alg?clusterBlock(state.alg)+(a?`<div class="detail">
   <div class="card"><h4>Schouwrapport wijkbeheer <span class="tag f">fictief</span></h4><p class="sub">Schouw ${a.schouw_datum.split('-').reverse().join('-')}</p>${['Schoon','Heel','Veilig'].map(d=>`<p><span class="pill ${a.schouw[d].kleur}">${d}</span> ${esc(a.schouw[d].opmerking)}</p>`).join('')}</div>
   <div class="card"><h4>Bewoners en verhuur</h4>
    <p>Huurachterstand: <b>${a.achterstand.n}</b> huishoudens (${fmt(a.achterstand.pct)}%)${a.achterstand.bedrag!=null?', samen '+eur(a.achterstand.bedrag):''}. Betalingsregeling: ${a.achterstand.regeling}.${a.achterstand.deurwaarder!=null?' Bij deurwaarder: '+a.achterstand.deurwaarder+'.':''} <span class="tag f">fictief</span></p>
@@ -488,9 +685,9 @@ function renderComplex(){
    <p>Overlastmeldingen 12 mnd: ${a.overlast}. Woonfraude: ${a.fraude_meldingen} meldingen, ${a.fraude_dossiers} lopende dossiers. Gem. leeftijd hoofdbewoner ${a.leeftijd}. <span class="tag f">fictief</span></p>
    ${a.vonnissen?`<table class="jt"><thead><tr><th>Jaar</th>${PER('Y').map(j=>`<th class="num">${j}</th>`).join('')}</tr></thead><tbody><tr><td>Ontruimingsvonnissen</td>${a.vonnissen.map(x=>`<td class="num">${x}</td>`).join('')}</tr><tr><td>Ontruimingen</td>${a.ontruimingen.map(x=>`<td class="num">${x}</td>`).join('')}</tr></tbody></table><p class="sub">Ontruimingen en vonnissen per jaar <span class="tag f">fictief</span></p>`:''}</div>
   ${a.trend?`<div class="card" style="grid-column:1/-1"><h4>Ontwikkeling complex <span class="tag f">fictief</span></h4><div class="ctrend">${['achterstand','mutatie','overlast','kwetsbaar','vonnis','ontruim'].map(k=>{const i=IND.find(x=>x.k===k);return a.trend[k]?`<div><h5>${esc(i.l)}</h5>${trendChart(i.abs?{p:a.trend[k].p,r:a.trend[k].r,abs:true,v:a.trend[k].v.map(x=>Math.round(x*a.n/100))}:a.trend[k],i,i.abs?0:undefined)}</div>`:''}).join('')}</div></div>`:''}
-  <div class="card"><h4>Planmatig onderhoud <span class="tag f">fictief</span></h4>${a.onderhoud.length?a.onderhoud.map(o=>`<p><b>${o.jaar}</b> ${esc(o.soort)} <span class="sub">raming ${eur(o.raming)}</span></p>`).join(''):'<p class="sub">Geen projecten gepland tot 2031.</p>'}<p class="sub">${a.n} woningen, ${esc(a.soort.toLowerCase())}, bouwjaar ${a.bouwjaar??'onbekend'}, meest voorkomend energielabel ${esc(a.label??'onbekend')}.</p></div></div>`:'';
+</div>`:''):'';
+ if(state.alg)bindCluster(state.alg);
 }
-
 // ---- weging ----
 function renderWeights(){
  $('#cutO').value=CUT.O;$('#cutR').value=CUT.R;
@@ -513,7 +710,10 @@ const SRC=[
  ['Eenheden, bouwjaar, label','Export eenheden met ALG en CBS-buurtcode','Intern, echt (geaggregeerd)','eigen systeem'],
  ['Huurachterstand','Aantallen, percentages en bedragen zijn in deze testversie fictief','Fictief','test'],
  ['Ontruimingen en ontruimingsvonnissen','Aantallen per jaar (2020 t/m 2025) zijn in deze testversie fictief','Fictief','test'],
- ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, onderhoud, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
+ ['ALG-clusters en werkzaamheden','Meerjarenonderhoudsbegroting MJOB 2028 (work in progress) per cluster: bouwdelen, hoeveelheden, cycli en ramingen 2027 t/m 2046','Intern, echt','MJOB-export (Excel), scripts/build_clusters.py'],
+ ['Ligging clusters op de kaart','PDOK Locatieserver (BAG-adressen en straten) op basis van de clusteromschrijving; lukt dat niet, dan een vaste plek binnen de buurt','Open data, echt','api.pdok.nl/bzk/locatieserver'],
+ ['Vooraanzicht cluster','Illustratie gegenereerd uit type, bouwjaar en aantal woningen','Fictief','index.html'],
+ ['Mutatie, overlast, woonfraude, kwetsbare plaatsingen, schouw, leeftijd','Gegenereerd met vaste seed, samenhangend met de echte buurtcijfers','Fictief','scripts/build_data.py'],
  ['Politie, soorten misdrijven','Per buurt uitgesplitst: mishandeling, bedreiging, straatroof, inbraak, fietsdiefstal, drugs, openbare orde (47018NED, 2024-2025)','Open data, echt','dataderden.cbs.nl/ODataApi/odata/47018NED'],
  ['Huiselijk geweld','Veilig Thuis: meldingen, adviezen en casussen per gemeente (CBS 84847NED, 2025). Per buurt is dit niet openbaar.','Open data, echt (gemeente)','opendata.cbs.nl 84847NED'],
  ['Woonomgeving, slaap, hitte, groen','RIVM Atlas Leefomgeving, buurtschattingen 2024 uit de Gezondheidsmonitor','Open data, echt','data.rivm.nl/geo/alo/wfs'],
